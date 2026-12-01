@@ -522,6 +522,7 @@ CHANGES = [
     ("2.3c", "Arreglo: la pestaña PLANETA de NAVEGACIÓN abría AJUSTES (quedaba debajo del engranaje)"),
     ("2.3d", "Arreglos: REGISTRO DE COMBATE («too many values to unpack» con los derribos con hora) y ficha del objetivo de COMBATE + CAZA bien encuadrada, con botón NÚCLEO"),
     ("2.3e", "COMBATE + CAZA: NÚCLEO FIJADO muy a la vista (recuadro verde que parpadea y salud de la planta); otro subsistema en naranja con su salud"),
+    ("2.4b1", "CANDADO en todas las pantallas del MENÚ (petición de los testeadores): cerrado no vuelve al tablero a los 20 s ni la cambia el CAMBIO AUTO; el combate lo suelta"),
 ]
 
 def view_changelog_base(surf, d, flags, now):
