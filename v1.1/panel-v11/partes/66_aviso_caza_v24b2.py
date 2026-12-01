@@ -39,4 +39,8 @@ def mkt_recuenta(d):
     return _mkt_recuenta_v24b2(d)
 
 CHANGES.append(("2.4b2", "Aviso CAZA DESTRUIDO con el nombre del copiloto (y alarma) y aviso CAZA LISTO al reconstruirse; se apagan en AJUSTES > ALERTAS"))
-PANEL_VER = "v2.4b2 · 29/11/2026 20:15"
+
+# v2.4b2b: RESUMEN DEL DÍA daba «'float' object is not callable» tras reiniciar la Pi: al crear /tmp/panel_caja.wav,
+# la parte 60 usaba una variable «dur» que tapaba la función dur() (arreglado en la parte 60).
+CHANGES.append(("2.4b2b", "Arreglo: RESUMEN DEL DÍA daba «'float' object is not callable» después de reiniciar la Pi"))
+PANEL_VER = "v2.4b2b · 01/12/2026 20:40"

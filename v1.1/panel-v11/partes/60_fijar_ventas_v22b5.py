@@ -20,9 +20,9 @@ try:
     if not os.path.exists(SOUNDS["caja"]):
         _fr = 22050
         _buf = bytearray()
-        for f_, dur in ((1318, .07), (0, .03), (1568, .07), (0, .03), (2093, .22)):
-            for i in range(int(_fr * dur)):
-                v = 0 if not f_ else int(9000 * math.sin(2 * math.pi * f_ * i / _fr) * (1 - i / (_fr * dur)))
+        for f_, _dur in ((1318, .07), (0, .03), (1568, .07), (0, .03), (2093, .22)):   # v2.4b2b: _dur (dur tapaba dur())
+            for i in range(int(_fr * _dur)):
+                v = 0 if not f_ else int(9000 * math.sin(2 * math.pi * f_ * i / _fr) * (1 - i / (_fr * _dur)))
                 _buf += int(v).to_bytes(2, "little", signed=True)
         with _w.open(SOUNDS["caja"], "wb") as _o:
             _o.setnchannels(1); _o.setsampwidth(2); _o.setframerate(_fr); _o.writeframes(bytes(_buf))
