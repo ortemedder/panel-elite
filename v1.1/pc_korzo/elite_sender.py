@@ -150,9 +150,11 @@ def handle_extra(e):
     # estacion
     elif ev == "DockingRequested":
         station.clear(); station.update(status="SOLICITADO", name=e.get("StationName_Localised") or e.get("StationName"), sraw=e.get("StationName"), type=e.get("StationType"), mid=e.get("MarketID"))
+        st_fill(e.get("StationName"))                                                         # v1.0b22
     elif ev == "DockingGranted":
         station.update(status="CONCEDIDO", pad=e.get("LandingPad"), name=e.get("StationName_Localised") or e.get("StationName"), sraw=e.get("StationName"), type=e.get("StationType"), mid=e.get("MarketID"),
                        gt=iso2epoch(e.get("timestamp")) or time.time())
+        st_fill(e.get("StationName"))                                                         # v1.0b22
     elif ev == "DockingDenied":
         station.update(status="DENEGADO", reason=e.get("Reason"), name=e.get("StationName"), type=e.get("StationType"))
     elif ev in ("DockingTimeout", "DockingCancelled"):
@@ -161,7 +163,8 @@ def handle_extra(e):
         station.update(status="ATRACADO", name=e.get("StationName_Localised") or e.get("StationName"), sraw=e.get("StationName"),
                        type=e.get("StationType"), mid=e.get("MarketID"),
                        services=e.get("StationServices") or [], dist=e.get("DistFromStarLS"),
-                       economy=e.get("StationEconomy_Localised"), faction=(e.get("StationFaction") or {}).get("Name"))
+                       economy=e.get("StationEconomy_Localised"), faction=(e.get("StationFaction") or {}).get("Name"),
+                       gov=e.get("StationGovernment_Localised"), alle=e.get("StationAllegiance"), src=None)
     elif ev == "Undocked":
         station.update(status="DESPEGADO", pad=None)
     # mineria
@@ -2393,6 +2396,36 @@ def st_remember(name, **kv):
         M[k] = new
         _stmem_save()
 
+# ---------- v1.0b22: ficha de la estación al pedir atraque ----------
+EDSM_SERV = {"refuel": "refuel", "repair": "repair", "restock": "rearm", "black market": "blackmarket",
+             "interstellar factors contact": "facilitator", "material trader": "materialtrader",
+             "technology broker": "techBroker", "missions": "missions", "search and rescue": "searchrescue",
+             "tuning": "tuning", "vista genomics": "vistagenomics", "universal cartographics": "exploration"}
+EDSM_ES = {"Agriculture": "Agricultura", "Extraction": "Extracción", "Refinery": "Refinería", "Industrial": "Industrial",
+           "High Tech": "Alta tecnología", "Military": "Militar", "Tourism": "Turismo", "Service": "Servicios",
+           "Colony": "Colonia", "Terraforming": "Terraformación", "Prison": "Prisión", "Damaged": "Dañada",
+           "Rescue": "Rescate", "Repair": "Reparación", "Carrier": "Portanaves", "None": "",
+           "Anarchy": "Anarquía", "Communism": "Comunismo", "Confederacy": "Confederación", "Cooperative": "Cooperativa",
+           "Corporate": "Corporativo", "Democracy": "Democracia", "Dictatorship": "Dictadura", "Feudal": "Feudal",
+           "Patronage": "Patrocinio", "Prison colony": "Colonia penal", "Theocracy": "Teocracia"}
+
+def edsm_st_extra(x):
+    srv = [EDSM_SERV[o.lower()] for o in (x.get("otherServices") or []) if o.lower() in EDSM_SERV]
+    if x.get("haveMarket"): srv.append("commodities")
+    if x.get("haveShipyard"): srv.append("shipyard")
+    if x.get("haveOutfitting"): srv.append("outfitting")
+    eco, gov = x.get("economy"), x.get("government")
+    return {"services": srv, "eco": EDSM_ES.get(eco, eco), "gov": EDSM_ES.get(gov, gov),
+            "alle": x.get("allegiance"), "dist": x.get("distanceToArrival"), "src": "edsm"}
+
+def st_fill(name):
+    """Al pedir atraque: servicios, facción, economía... de la última visita o de EDSM."""
+    m = _stmem().get((name or "").lower()) or {}
+    if not m.get("services") and not m.get("fac"):
+        return
+    station.update(services=m.get("services") or [], faction=m.get("fac"), economy=m.get("eco"), gov=m.get("gov"),
+                   alle=m.get("alle"), dist=m.get("dist"), src=m.get("src") or "dock")
+
 def fetch_st_types(system):
     try:
         url = "https://www.edsm.net/api-system-v1/stations?systemName=" + urllib.parse.quote(system)
@@ -2407,6 +2440,11 @@ def fetch_st_types(system):
         old = _stmem().get((x.get("name") or "").lower()) or {}
         if (typ and not old.get("type")) or (fac and not old.get("fac")):
             st_remember(x.get("name"), type=old.get("type") or typ, fac=old.get("fac") or fac)
+        if not old.get("services") or old.get("src") == "edsm":                               # v1.0b22
+            try:
+                st_remember(x.get("name"), **edsm_st_extra(x))
+            except Exception:
+                pass
 
 def handle_v092(e):
     ev = e.get("event")
@@ -2415,7 +2453,12 @@ def handle_v092(e):
     elif ev in ("DockingRequested", "DockingGranted", "Docked"):
         st_remember(e.get("StationName"), type=e.get("StationType"),
                     services=e.get("StationServices") if ev == "Docked" else None,
-                    fac=(e.get("StationFaction") or {}).get("Name") if ev == "Docked" else None)
+                    fac=(e.get("StationFaction") or {}).get("Name") if ev == "Docked" else None,
+                    eco=e.get("StationEconomy_Localised") if ev == "Docked" else None,
+                    gov=e.get("StationGovernment_Localised") if ev == "Docked" else None,
+                    alle=e.get("StationAllegiance") if ev == "Docked" else None,
+                    dist=e.get("DistFromStarLS") if ev == "Docked" else None,
+                    src="dock" if ev == "Docked" else None)
         if ev == "Docked" and LIVE[0] and e.get("MarketID") and e.get("MarketID") != market.get("mid"):
             threading.Thread(target=fetch_market_edsm, args=(e.get("MarketID"), e.get("StationName")), daemon=True).start()
         if ev == "Docked" and ops["on"] and (e.get("StationType") == "MegaShip" or "megaship" in (e.get("StationName") or "").lower()):
@@ -2514,7 +2557,7 @@ def day_check():
 
 
 # ---------- v0.96 ----------
-SENDER_VER = "v1.0b21"
+SENDER_VER = "v1.0b22"
 v096 = {"uncl_t0": None, "pp": [], "eng": None}
 
 def _v096_load():
