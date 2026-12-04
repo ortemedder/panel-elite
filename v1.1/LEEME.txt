@@ -1,5 +1,12 @@
-PANEL ELITE v2.3e  ·  version completa (sin parches)
+PANEL ELITE v2.4b4  ·  version completa (sin parches)
 =====================================================
+v2.4b4:  ATRAQUE: al pedir atraque, ficha de la estacion como en el juego: ECONOMIA · GOBIERNO · ALIANZA y servicios
+         (PLAT. L, EQUIPAMIENTO, ASTILLERO, COMBUSTIBLE, REPARAR, REARMAR, FACTORES INT., TECNOLOGIA, MATERIALES,
+         MERCADO NEGRO; los que no tiene, en gris tachados), de tu ultima visita o de EDSM.
+         SENDER v1.0b22: python patch_sender_v100b22.py elite_sender.py (o pc_ortem / pc_korzo). Pi: bash instalar_v24b4.sh
+v2.4b3:  MINERIA: QUEDA EN EL ASTEROIDE con la edad del dato («dato 79 % · hace 45 s», naranja desde 1 min),
+         ~% ESTIMADO con 2 lecturas de la misma roca separadas 30 s o mas (se apaga en AJUSTES > ALERTAS) y AGOTADO
+         tambien con valores negativos. Solo cambia el panel (parte 67). Ortem y KORZO: bash instalar_v24b3.sh
 v2.3e:   COMBATE + CAZA: con el nucleo apuntado, el recuadro del objetivo se pone VERDE y parpadea despacio, y sale
          en grande «NUCLEO FIJADO · NN %» (salud de la planta). Otro subsistema: su nombre y salud en naranja.
          Solo cambia el panel. Ortem y KORZO: bash actualizar_v11.sh
