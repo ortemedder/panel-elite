@@ -1959,6 +1959,8 @@ def kill_loop():
             print(time.strftime("%H:%M:%S"), "Recompensas sin cobrar: borradas desde el panel", flush=True)
         elif addr[0] == PI_IP and data.startswith(b"ELITEPANEL-CLIP|"):
             threading.Thread(target=clip_copy, args=(data[16:].decode("utf-8", "ignore")[:120],), daemon=True).start()
+        elif addr[0] == PI_IP and data.startswith(b"ELITEPANEL-AUTOSALTO|"):                     # v1.0b23
+            threading.Thread(target=autosalto_orden, args=(data[21:].decode("utf-8", "ignore").strip(),), daemon=True).start()
         elif addr[0] == PI_IP and data.startswith(b"ELITEPANEL-KEYS|"):
             keys_ = data[16:].decode("utf-8", "ignore").split(",")
             threading.Thread(target=press_keys, args=(keys_,), daemon=True).start()
@@ -2015,6 +2017,44 @@ def press_keys(keys):
             time.sleep(0.12)
 
 threading.Thread(target=kill_loop, daemon=True).start()
+
+
+# ---------- v1.0b23: AUTOSALTO desde el panel (el autosalto es otro programa: repo autosalto-elite) ----------
+AUTOSALTO_PY = r"F:\autosalto\autosalto.py"   # donde esta el autosalto en este PC
+AUTOSALTO_PORT, AUTOSALTO_LOG = 47806, 47805     # ordenes al autosalto / registro hacia la Pi
+autosalto_proc = [None]
+
+def autosalto_msg(txt):
+    """Linea para el REGISTRO de la pantalla AUTOSALTO del panel (mismo formato que el autosalto)."""
+    print(time.strftime("%H:%M:%S"), "AUTOSALTO:", txt, flush=True)
+    try:
+        sock.sendto(("AS1 " + time.strftime("%H:%M:%S") + " [PC] " + txt).encode("utf-8")[:190], (PI_IP, AUTOSALTO_LOG))
+    except OSError:
+        pass
+
+def autosalto_orden(orden):
+    import subprocess
+    if orden == "INICIAR":
+        p = autosalto_proc[0]
+        if p is not None and p.poll() is None:
+            autosalto_msg("ya esta en marcha"); return
+        if not os.path.isfile(AUTOSALTO_PY):
+            autosalto_msg("no encuentro " + AUTOSALTO_PY + " (cambia AUTOSALTO_PY en elite_sender.py)"); return
+        try:
+            # ventana propia; si el autosalto falla al arrancar se queda abierta para leer el error
+            autosalto_proc[0] = subprocess.Popen(["cmd", "/c", sys.executable, AUTOSALTO_PY, "--panel", "||", "pause"],
+                                                 cwd=os.path.dirname(AUTOSALTO_PY),
+                                                 creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+            autosalto_msg("arrancando el autosalto...")
+        except Exception as e:
+            autosalto_msg("no se pudo arrancar: " + str(e)[:80])
+    elif orden == "PARAR":
+        try:
+            so = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            so.sendto(b"PARAR", ("127.0.0.1", AUTOSALTO_PORT)); so.close()
+            autosalto_msg("orden PARAR enviada")
+        except OSError as e:
+            autosalto_msg("no se pudo parar: " + str(e)[:60])
 
 
 # ---------- v0.87: EDSM con reintentos, menu principal confirmado e Inara del CMDR fijado ----------
@@ -2557,7 +2597,7 @@ def day_check():
 
 
 # ---------- v0.96 ----------
-SENDER_VER = "v1.0b22"
+SENDER_VER = "v1.0b23"
 v096 = {"uncl_t0": None, "pp": [], "eng": None}
 
 def _v096_load():
