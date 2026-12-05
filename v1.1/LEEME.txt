@@ -1,5 +1,11 @@
-PANEL ELITE v2.4b4  ·  version completa (sin parches)
+PANEL ELITE v2.4b5  ·  version completa (sin parches)
 =====================================================
+v2.4b5:  AUTOSALTO en 3 NAVEGACION (pestaña AUTOSALTO): mando a distancia del autosalto del PC (repo autosalto-elite,
+         v0.36). INICIAR (dos toques) hace que el sender abra autosalto.py --panel; PARAR (un toque) lo para como FIN.
+         Estado cada segundo: salto N/M, destino y su estrella, fase, proceso, combustible y temperatura; CONTADOR del
+         viaje (saltos, años luz, tiempo) con MEDIAS POR SALTO (tiempo, años luz, toneladas) y el REGISTRO.
+         SENDER v1.0b23: python patch_sender_v100b23.py elite_sender.py (o copia pc_ortem/elite_sender.py). Si el
+         autosalto no esta en F:\autosalto, cambia AUTOSALTO_PY arriba del sender. Pi: bash instalar_v24b5.sh
 v2.4b4:  ATRAQUE: al pedir atraque, ficha de la estacion como en el juego: ECONOMIA · GOBIERNO · ALIANZA y servicios
          (PLAT. L, EQUIPAMIENTO, ASTILLERO, COMBUSTIBLE, REPARAR, REARMAR, FACTORES INT., TECNOLOGIA, MATERIALES,
          MERCADO NEGRO; los que no tiene, en gris tachados), de tu ultima visita o de EDSM.
