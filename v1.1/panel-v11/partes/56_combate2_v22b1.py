@@ -243,7 +243,7 @@ def c2_nave(Z, d, flags, now):
         y = c2_barra(Z, x, y, w, 34, "ESCUDOS", 100, BLUE, txt="ACTIVOS") + 12
     else:
         el = int(now - sd) if sd else None
-        txt = f"CAÍDOS {el // 60:02d}:{el % 60:02d}" if el is not None else "SIN ESCUDOS"
+        txt = "CAÍDOS" if el is not None else "SIN ESCUDOS"                   # v2.5: sin reloj
         blink = el is not None and int(now * 2) % 2 == 0
         y = c2_barra(Z, x, y, w, 34, "ESCUDOS", 0, RED if not blink else WHITE, txt=txt) + 12
     hull = pctv(sh.get("hull"))

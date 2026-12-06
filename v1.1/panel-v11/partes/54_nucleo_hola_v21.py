@@ -10,7 +10,7 @@
 SENDER_OK = SENDER_REQ = "v1.0b18"
 
 AUTO_LIST.append(("nucleo", "COMBATE: APUNTAR AL NÚCLEO AL FIJAR"))
-EVL[162][4]["nucleo"] = False                                      # apagado de fábrica
+EVL[162][4]["nucleo"] = True                                       # v2.5: encendido de fábrica
 
 # ---------------------------------------------------------------------------------------------------------------
 # AUTODESCUBRIMIENTO: anuncio en la red
@@ -105,7 +105,7 @@ def nuc_go(auto=False):
 
 def nuc_auto(d):
     """Una vez por objetivo, con el escaneo terminado, si está activo en CAMBIO AUTO."""
-    if not (cfg.get("auto", True) and (cfg.get("autoev") or {}).get("nucleo", False)):
+    if not (cfg.get("auto", True) and (cfg.get("autoev") or {}).get("nucleo", True)):
         return
     t = (d or {}).get("target")
     if not t or t.get("scan", 0) < 3:
@@ -146,7 +146,7 @@ def lv_combate(L, area, d, flags, now):
     r = pygame.Rect(card.x + 2 * pad, card.bottom - pad - hb - 40, 300, hb + 36)
     t = d["target"]
     ok = nuc_es_planta(t)
-    auto = (cfg.get("autoev") or {}).get("nucleo", False)
+    auto = (cfg.get("autoev") or {}).get("nucleo", True)
     sub = NUC["msg"] if NUC["run"] else ("APUNTADO" if ok else ("AUTO" if auto else "planta de energía"))
     lz_boton_v(L, r, "NÚCLEO", sub, F["btn"], filled=ok, lit=NUC["run"] and int(now * 3) % 2 == 0)
     lz_hit(r, "nucleo")

@@ -11,8 +11,8 @@ if [ ! -f "$DEST/panel_run.py" ]; then
     echo "No hay v1.1 instalada en $DEST: la instalo"
     exec bash "$ORIG/instalar_v11.sh"
 fi
-OLD=$(grep -ho 'PANEL_VER = "[^"]*' "$DEST"/partes/*.py 2>/dev/null | head -1 | cut -d'"' -f2 | cut -d' ' -f1)
-NEW=$(grep -ho 'PANEL_VER = "[^"]*' "$ORIG"/panel-v11/partes/*.py | head -1 | cut -d'"' -f2 | cut -d' ' -f1)
+OLD=$(grep -ho 'PANEL_VER = "[^"]*' "$DEST"/partes/*.py 2>/dev/null | tail -1 | cut -d'"' -f2 | cut -d' ' -f1)
+NEW=$(grep -ho 'PANEL_VER = "[^"]*' "$ORIG"/panel-v11/partes/*.py | tail -1 | cut -d'"' -f2 | cut -d' ' -f1)
 sudo chown -R "$(id -un)": "$DEST" 2>/dev/null       # la caché que deja el panel (root) vuelve a tu usuario
 mkdir -p "$DEST/copias"
 COPIA="$DEST/copias/codigo_${OLD:-anterior}_$(date +%Y%m%d_%H%M).tar.gz"

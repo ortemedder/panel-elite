@@ -416,7 +416,7 @@ def draw_fight_big(surf, d, now):
     if sd:
         el = int(now - sd)
         pygame.draw.rect(surf, RED, sr, 0 if on_ else 2, border_radius=4)
-        put(surf, F["btn"], f"ESCUDO {el // 60:02d}:{el % 60:02d}", sr.center, BLACK if on_ else RED, anchor="center")
+        put(surf, F["btn"], "ESCUDO CAÍDO", sr.center, BLACK if on_ else RED, anchor="center")
     else:
         pygame.draw.rect(surf, BLUE, sr, 2, border_radius=4)
         put(surf, F["btn"], "ESCUDO OK", sr.center, BLUE, anchor="center")

@@ -1224,7 +1224,7 @@ Abre la página en el PC de juego y colócala en la cabina con Desktop+ (SteamVR
 - Yacimientos (7.4): señales del planeta y anillos.
 - Rhino: franja de altura para desplegarlo; en verde (entre 40 y 7 m) está listo.
 - Alienígenas (7.6): thargoides y guardianes. Aviso de SISTEMAS APAGADOS.
-- MAPA (5 > MAPA): tu recorrido a pie, en SRV o Rhino (rastro naranja), tu posición y rumbo (flecha verde), la nave, el asentamiento (azul), las bajas (cruces rojas) y las muestras (verde). Donde coges un botiquín sale una cruz verde, una célula de energía un rayo amarillo y las granadas un rombo gris. MARCAR RECARGA pone un rayo con aro donde estás (el juego no avisa al recargar el traje ni al coger munición). Norte arriba; la cuadrícula se ajusta sola. Toca para ver todo el recorrido o 100 m a tu alrededor.
+- MAPA (5 > MAPA): tu recorrido a pie, en SRV o Rhino (rastro naranja), tu posición y rumbo (flecha verde), la nave, el asentamiento (azul), las bajas (cruces rojas) y las muestras (verde). Donde coges un botiquín sale una cruz verde, una batería una pila amarilla y los explosivos una caja gris con sus letras (G granada, E EMP, P proyector; lo cogido a menos de 5 m va en la misma caja; en ALERTAS > MAPA A PIE: PILA Y CAJAS se vuelve al rayo y al rombo). MARCAR RECARGA pone un rayo con aro donde estás (el juego no avisa al recargar el traje ni al coger munición). Norte arriba; la cuadrícula se ajusta sola. Toca para ver todo el recorrido o 100 m a tu alrededor.
 - Notas de viaje (3 > NOTAS): GUARDAR AQUÍ guarda el sitio; toca uno para ver distancia y rumbo.
 - GALNET (11 > GALNET): noticias oficiales en español cada 30 min. Las nuevas en verde.
 - Objetivos comunitarios (11 > OBJ.COM): los tuyos en verde, con tu aportación.
@@ -1521,6 +1521,10 @@ def draw_map(surf, r, d, now):
     marks += [("kill", xy(p)) for p in track["kills"]]
     marks += [("bio", xy(p)) for p in (b.get("pts") or []) if p]
     marks += [(k_, xy((la, lo))) for k_, la, lo in track["items"]]
+    try:
+        marks = map_cajas(marks)                       # v2.5: explosivos juntos en una CAJA con sus letras
+    except NameError:
+        pass
     me = (0.0, 0.0)
     zm = track["zoom"] % 3
     if zm == 1:
@@ -1566,7 +1570,7 @@ def draw_map(surf, r, d, now):
         f_ = 0.25 + 0.75 * i / n                        # lo antiguo se va apagando
         pygame.draw.line(surf, tuple(int(c * f_) for c in ORANGE[:3]), pts[i - 1], pts[i], 2)
     for kind, p in marks:
-        x, y = scr(p)
+        x, y = scr(p[:2])
         if kind == "ship":
             pygame.draw.polygon(surf, ORANGE, [(x, y - 8), (x + 7, y), (x, y + 8), (x - 7, y)])
             put(surf, fs, "NAVE", (x + 10, y - 7), ORANGE)
@@ -1579,6 +1583,10 @@ def draw_map(surf, r, d, now):
         elif kind == "med":
             pygame.draw.line(surf, GREEN, (x - 6, y), (x + 6, y), 4)
             pygame.draw.line(surf, GREEN, (x, y - 6), (x, y + 6), 4)
+        elif kind == "cell" and MAPI["on"]:
+            draw_pila(surf, x, y)                         # v2.5: batería = pila
+        elif kind == "caja":
+            draw_caja(surf, x, y, p[2] if len(p) > 2 else "")
         elif kind == "cell":
             draw_bolt(surf, x - 4, y - 8, YELLOW, 0.75)
         elif kind == "recharge":
@@ -1622,8 +1630,18 @@ def map_legend(surf, x, y, fs):
     x = lab("baja", x + 9)
     pygame.draw.line(surf, GREEN, (x, y), (x + 8, y), 3); pygame.draw.line(surf, GREEN, (x + 4, y - 4), (x + 4, y + 4), 3)
     x = lab("botiquín", x + 11)
-    draw_bolt(surf, x, y - 6, YELLOW, 0.55)
-    x = lab("célula", x + 9)
+    try:
+        nuevos = ev_on("mapaiconos")                  # v2.5: pila y caja
+    except NameError:
+        nuevos = False
+    if nuevos:
+        pygame.draw.rect(surf, YELLOW, (x + 1, y - 5, 6, 10), 2)
+        x = lab("batería", x + 10)
+        pygame.draw.rect(surf, GREY, (x, y - 4, 11, 8), 2)
+        x = lab("explosivos", x + 14)
+    else:
+        draw_bolt(surf, x, y - 6, YELLOW, 0.55)
+        x = lab("célula", x + 9)
     pygame.draw.polygon(surf, ORANGE, [(x + 4, y - 5), (x + 8, y), (x + 4, y + 5), (x, y)])
     x = lab("nave", x + 11)
     pygame.draw.rect(surf, BLUE, (x, y - 4, 8, 8), 2)

@@ -277,7 +277,7 @@ def view_combatlog(surf, d, flags, now):
     put(surf, F["small"], "ESCUDOS", (8, y + 6), DIM)
     if sd:
         el = int(now - sd)
-        put(surf, F["big"], f"CAÍDOS  {el // 60:02d}:{el % 60:02d}", (80, y), RED if int(now * 2) % 2 else WHITE)
+        put(surf, F["big"], "CAÍDOS", (80, y), RED if int(now * 2) % 2 else WHITE)
     else:
         put(surf, F["big"], "ACTIVOS" if flags & 8 else "SIN ESCUDOS", (80, y), BLUE if flags & 8 else DIM)
     car_ = (d or {}).get("career") or {}
@@ -319,7 +319,7 @@ def view_combatx(surf, d, flags, now):
         r = pygame.Rect(W - 190, TOP + 34, 182, 22)
         pygame.draw.rect(surf, BLACK, r)
         pygame.draw.rect(surf, RED, r, 2, border_radius=4)
-        put(surf, F["btn"], f"ESCUDOS  {el // 60:02d}:{el % 60:02d}", r.center, RED if int(now * 2) % 2 else WHITE, anchor="center")
+        put(surf, F["btn"], "ESCUDOS CAÍDOS", r.center, RED if int(now * 2) % 2 else WHITE, anchor="center")
 
 # ---------- 12.4.5 versiones: resumen de cambios ----------
 CHANGES = [

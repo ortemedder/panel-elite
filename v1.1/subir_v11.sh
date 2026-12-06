@@ -101,7 +101,7 @@ fi
 if git diff --cached --quiet; then
     echo "Nada nuevo que subir."; exit 0
 fi
-VER=$(grep -ho 'PANEL_VER = "v[^ "]*' panel-v11/partes/*.py | head -1 | cut -d'"' -f2)
+VER=$(grep -ho 'PANEL_VER = "v[^ "]*' panel-v11/partes/*.py | tail -1 | cut -d'"' -f2)
 if [ -z "$VER" ] || [ "$(git diff --cached --name-only --diff-filter=D | grep -c '^v1.1/panel-v11/partes/')" -gt 2 ]; then
     echo "¡OJO! Se iban a borrar partes del panel en GitHub (o no encuentro la versión). Cancelado, no se ha subido nada."
     git reset -q; exit 1

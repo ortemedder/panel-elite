@@ -390,7 +390,7 @@ def lv_combatlog(L, area, d, flags, now):
     xv = x0 + tw_(fs, "ESCUDOS") + 24
     if sd:
         el = int(now - sd)
-        put(L, fv, f"CAÍDOS  {el // 60:02d}:{el % 60:02d}", (xv, y), RED if int(now * 2) % 2 else WHITE)
+        put(L, fv, "CAÍDOS", (xv, y), RED if int(now * 2) % 2 else WHITE)
     else:
         put(L, fv, "ACTIVOS" if flags & 8 else "SIN ESCUDOS", (xv, y), BLUE if flags & 8 else DIM)
     car_ = (d or {}).get("career") or {}

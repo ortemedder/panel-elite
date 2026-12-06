@@ -67,7 +67,7 @@ def p2_traje(Z, d, flags, now):
     sd = (d.get("combat") or {}).get("sd")
     if sd:
         el = int(now - sd)
-        y = c2_barra(Z, x, y, w, 30, "ESCUDO", 0, WHITE if int(now * 2) % 2 == 0 else RED, txt=f"CAÍDO {el // 60:02d}:{el % 60:02d}") + 10
+        y = c2_barra(Z, x, y, w, 30, "ESCUDO", 0, WHITE if int(now * 2) % 2 == 0 else RED, txt="CAÍDO") + 10
     else:
         y = c2_barra(Z, x, y, w, 30, "ESCUDO", 100, BLUE, txt="ACTIVO") + 10
     hp = pctv(Lv.get("health"))

@@ -85,11 +85,11 @@ def lz_escudos_caidos(L, card, d, flags, now):
     el = int(now - sd)
     pad = max(8, card.h // 30)
     f = F["small"]
-    w_ = tw_(f, "ESCUDOS  00:00") + 30
+    w_ = tw_(f, "ESCUDOS CAÍDOS") + 30
     r = pygame.Rect(card.right - 2 * pad - w_, card.y + pad + F["big"].get_height() + 2, w_, F["btn"].get_height())
     pygame.draw.rect(L, BLACK, r)
     pygame.draw.rect(L, RED, r, 3, border_radius=6)
-    put(L, f, f"ESCUDOS  {el // 60:02d}:{el % 60:02d}", r.center, RED if int(now * 2) % 2 else WHITE, anchor="center")
+    put(L, f, "ESCUDOS CAÍDOS", r.center, RED if int(now * 2) % 2 else WHITE, anchor="center")
 
 def lv_combate(L, area, d, flags, now):
     ch = int(area.h * 0.44)

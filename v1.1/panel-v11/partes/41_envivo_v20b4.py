@@ -353,7 +353,7 @@ def lc_combate_pie(L, d, now):
     if sd:
         el = int(now - sd)
         pygame.draw.rect(L, RED, sr, 0 if on_ else 3, border_radius=6)
-        put(L, F["btn"], f"ESCUDO {el // 60:02d}:{el % 60:02d}", sr.center, BLACK if on_ else RED, anchor="center")
+        put(L, F["btn"], "ESCUDO CAÍDO", sr.center, BLACK if on_ else RED, anchor="center")
     else:
         pygame.draw.rect(L, BLUE, sr, 3, border_radius=6)
         put(L, F["btn"], "ESCUDO OK", sr.center, BLUE, anchor="center")

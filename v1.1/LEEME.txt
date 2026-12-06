@@ -1,5 +1,19 @@
-PANEL ELITE v2.4b5  ·  version completa (sin parches)
+PANEL ELITE v2.5  ·  version completa (sin parches)
 =====================================================
+v2.5:    VERSION CERRADA (Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip; sender v1.0b23 en los dos PCs:
+         copia pc_ortem/elite_sender.py o pc_korzo/elite_sender.py, o python patch_sender_v100b23.py elite_sender.py).
+         - CONSTRUCCION TERMINADA ya no sale en cada reinicio del panel: espera a que llegue la colonia y guarda las
+           ya avisadas en colfin_vistos.json. Si termina con el panel apagado, avisa una vez al encenderlo.
+         - ESCUDOS sin reloj mm:ss (nave y a pie). En el REGISTRO de combate: ESCUDOS CAIDOS en rojo y ESCUDOS ARRIBA
+           «recuperados a los N s», mezclados por hora con los derribos (15 min).
+         - MAPA a pie: bateria = PILA; granada G, EMP E y proyector P = CAJA con sus letras (lo cogido a menos de 5 m va
+           en la misma caja). Se apaga en ALERTAS > MAPA A PIE: PILA Y CAJAS.
+         - NUCLEO al fijar nave (CAMBIO AUTO): encendido de fabrica.
+         - subir_v11.sh y actualizar_v11.sh leen la ultima PANEL_VER (antes decian «v2.4b1»).
+v2.4b6:  AUTOSALTO en el TABLERO de 4 CUADROS: con el autosalto en marcha, el cuadro 3 enseña EN MARCHA, la fase,
+         el salto N/M, las dos medias (MEDIA POR SALTO y SIN REPOSTAR) y las 7 ultimas lineas del registro. Al parar
+         vuelve el cuadro de siempre; en COMBATE no sale. Lleva dentro la v2.4b5b: en MEDIAS POR SALTO, nueva media
+         SIN REPOST. (no cuenta los saltos en que paro a repostar). Solo el panel (partes 69 y 70).
 v2.4b5:  AUTOSALTO en 3 NAVEGACION (pestaña AUTOSALTO): mando a distancia del autosalto del PC (repo autosalto-elite,
          v0.36). INICIAR (dos toques) hace que el sender abra autosalto.py --panel; PARAR (un toque) lo para como FIN.
          Estado cada segundo: salto N/M, destino y su estrella, fase, proceso, combustible y temperatura; CONTADOR del
