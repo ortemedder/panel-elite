@@ -11,6 +11,22 @@
 
 AS_PORT = 47805
 AS = {"st": None, "t": 0.0, "log": deque(maxlen=80), "sure": 0.0, "sent": 0.0}
+# v2.4b5b: media de tiempo SIN REPOSTAR. Se mide con el reloj del viaje del autosalto («seg») entre dos subidas de
+# «saltos»; si en ese tramo subió «repostajes», el salto no cuenta. Si el panel arranca a mitad de viaje, el primer
+# tramo no se cuenta (no se sabe cuándo empezó).
+AS_SR = {"n": None, "seg": 0, "rep": 0, "suma": 0.0, "cuenta": 0}
+
+def _as_medir(st):
+    n, seg, rep = st.get("saltos") or 0, st.get("seg") or 0, st.get("repostajes") or 0
+    if AS_SR["n"] is None or n < AS_SR["n"] or seg < AS_SR["seg"]:      # panel recién arrancado o viaje nuevo
+        AS_SR.update(n=n, seg=seg, rep=rep, suma=0.0, cuenta=0)
+        return
+    if n > AS_SR["n"]:
+        if n == AS_SR["n"] + 1 and rep == AS_SR["rep"]:
+            AS_SR["suma"] += seg - AS_SR["seg"]
+            AS_SR["cuenta"] += 1
+        AS_SR.update(n=n, seg=seg, rep=rep)
+
 SENDER_OK = SENDER_REQ = "v1.0b23"
 MENU[230] = "AUTOSALTO"
 TABS[0].append((230, "AUTOSALTO"))
@@ -34,6 +50,7 @@ def as_loop():
             if txt.startswith("AS2 "):
                 st = json.loads(txt[4:])
                 AS["st"], AS["t"] = st, time.time()
+                _as_medir(st)
             elif txt.startswith("AS1 "):
                 AS["log"].append(txt[4:].strip())
             else:
@@ -142,10 +159,12 @@ def view_autosalto(surf, d, flags, now):
         put(surf, F["tiny"], lab, (cx, y + 19), DIM)
     y += 34
     put(surf, F["tiny"], "MEDIAS POR SALTO", (X, y), DIM); y += 11
-    med = (f"{seg / ns:.0f} s", f"{dist / ns:.1f} al", f"{gasto / ns:.2f} t") if ns else ("—", "—", "—")
-    for cx, val, lab in zip(cols, med, ("tiempo", "distancia", "combustible")):
-        put(surf, F["btn"], val, (cx, y), BLUE if ns else DIM, (X1 - X) // 3 - 4)
-        put(surf, F["tiny"], lab, (cx, y + 19), DIM)
+    sr = f"{AS_SR['suma'] / AS_SR['cuenta']:.0f} s" if AS_SR["cuenta"] else "—"
+    med = (f"{seg / ns:.0f} s", sr, f"{dist / ns:.1f} al", f"{gasto / ns:.2f} t") if ns else ("—", "—", "—", "—")
+    c4 = [X + i * (X1 - X) // 4 for i in range(4)]
+    for cx, val, lab in zip(c4, med, ("tiempo", "sin repost.", "distancia", "combust.")):
+        put(surf, F["btn"], val, (cx, y), (BLUE if val != "—" else DIM), (X1 - X) // 4 - 3)
+        put(surf, F["tiny"], lab, (cx, y + 19), DIM, (X1 - X) // 4 - 3)
     # --- registro ---
     yl = TOP + 154
     pygame.draw.line(surf, DIM, (8, yl - 3), (W - 8, yl - 3))
@@ -197,4 +216,5 @@ def on_tap(x, y):
 LZ_PANEL[230] = lz_adaptada(230)
 
 CHANGES.append(("2.4b5", "AUTOSALTO en 3 NAVEGACIÓN: INICIAR / PARAR el autosalto del PC, estado, contador de saltos con medias y registro; necesita el sender v1.0b23 y el autosalto v0.36"))
-PANEL_VER = "v2.4b5 · 05/12/2026 17:00"
+CHANGES.append(("2.4b5b", "AUTOSALTO: nueva media de TIEMPO SIN REPOSTAR (no cuenta los saltos en que se paró a repostar), junto a la media de tiempo de siempre"))
+PANEL_VER = "v2.4b5b · 06/12/2026 12:10"
