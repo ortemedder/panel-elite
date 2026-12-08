@@ -1,5 +1,11 @@
-PANEL ELITE v2.8  ·  version completa (sin parches)
+PANEL ELITE v2.9  ·  version completa (sin parches)
 =====================================================
+v2.9:    AUTOSALTO: VISION IA (parte 76). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         El sender NO cambia (v1.0b25). AUTOSALTO v0.87 en el PC (manda el campo «vision» en el AS2).
+         - En 3 NAVEGACION > AUTOSALTO, a la derecha de FASE: cuadro VISION IA con las veces que el autosalto ha
+           leido la brujula con el modelo en la grafica. «—» si el autosalto es anterior a la v0.87 o VISION apagado.
+         - Se apaga en ALERTAS > AUTOSALTO: VISION IA.
+         - Prueba: desarrollo/herramientas/capturar_autosalto_v29.py
 v2.8:    AUTOSALTO: PROCESO Y RUTA (parte 75). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
          El sender NO cambia (v1.0b25) ni el autosalto.
          En 3 NAVEGACION > AUTOSALTO, dos lineas delgadas entre los contadores y el registro:
