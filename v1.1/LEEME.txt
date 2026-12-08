@@ -1,5 +1,17 @@
-PANEL ELITE v2.5  ·  version completa (sin parches)
+PANEL ELITE v2.6  ·  version completa (sin parches)
 =====================================================
+v2.6:    PLANETAS CON BIO Y MINERIA (parte 72). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         SENDER v1.0b24 en los dos PCs: copia pc_ortem/elite_sender.py o pc_korzo/elite_sender.py, o
+         python patch_sender_v100b24.py elite_sender.py (sobre el b23, no pierde la IP).
+         - 7.3 EXOBIOLOGIA: lista PLANETAS CON BIO del sistema (x5, BIO n, analizados n/n, generos, gravedad, ls, valor).
+         - 7.4 YACIMIENTOS: lista MINERIA PLANETARIA (MIN n, GEO n, mejor material, volcanismo, gravedad, ls).
+         - Tocar un planeta: FICHA (gravedad, temperatura, atmosfera, volcanismo, 3 materiales, todas las senales,
+           generos con su valor y los analizados). Botones LISTA / AUTO / ORDEN (distancia o valor/cantidad).
+         - Solo segun donde estes: en el sistema las listas; cerca de un planeta su ficha; en superficie el muestreo
+           con x5 · gravedad · temperatura · atmosfera arriba. Lo que tocas manda 60 s. Se apaga en
+           CAMBIO AUTO > PLANETAS: LISTA O FICHA SEGUN DONDE ESTES.
+         - 7.2 SISTEMA: B / M / G junto a cada planeta y sus senales en la ficha; tocarla abre la ficha del planeta.
+         - 2 CUADROS: datos del planeta arriba a la derecha de ESPECIE ACTUAL y del SRV / RHINO.
 v2.5:    VERSION CERRADA (Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip; sender v1.0b23 en los dos PCs:
          copia pc_ortem/elite_sender.py o pc_korzo/elite_sender.py, o python patch_sender_v100b23.py elite_sender.py).
          - CONSTRUCCION TERMINADA ya no sale en cada reinicio del panel: espera a que llegue la colonia y guarda las
