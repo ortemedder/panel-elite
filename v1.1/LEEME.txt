@@ -1,5 +1,16 @@
-PANEL ELITE v2.6  ·  version completa (sin parches)
+PANEL ELITE v2.8  ·  version completa (sin parches)
 =====================================================
+v2.8:    AUTOSALTO: PROCESO Y RUTA (parte 75). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         El sender NO cambia (v1.0b25) ni el autosalto.
+         En 3 NAVEGACION > AUTOSALTO, dos lineas delgadas entre los contadores y el registro:
+         - PROCESO: 1 NORMAL · 2 REPOSTAR · 3 ESCAPE · 4 ENANA (el activo en amarillo) y la FASE con sus segundos;
+           en rojo si tarda mas del doble de lo normal en esa fase (desde 3 veces y mas de 15 s): posible atasco.
+         - RUTA: el sistema actual y los 8 siguientes con su estrella: amarillo repostable, gris no, rojo «!» enana
+           blanca o neutrones, «P4» enana marron (L, T, Y). Anillo verde = parada de repostaje prevista (gasto medio
+           por salto y menos del 40 %). Linea roja = TRAMO SECO (5 o mas sin repostable). Al final: saltos que quedan
+           y hora de llegada.
+         - El registro pasa a 4 lineas. Se apaga en ALERTAS > AUTOSALTO: PROCESO Y RUTA (vuelve la de la v2.7).
+         - Prueba: desarrollo/herramientas/capturar_autosalto_v28.py
 v2.7:    AHORRO CPU (parte 74). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip. El sender NO cambia (v1.0b25).
          Dos interruptores en AJUSTES > OPCIONES > ALERTAS, encendidos de fabrica:
          - AHORRO CPU: DIBUJAR SOLO SI CAMBIA: HDMI en FPS AUTO con pantalla quieta solo se dibuja con datos nuevos,
