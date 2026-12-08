@@ -242,7 +242,7 @@ def bio_value(name):
     return v, False
 
 bio = {"species": None, "genus": None, "variant": None, "range": 100, "step": 0, "pts": [],
-       "signals": {}, "genuses": {}, "done": {}, "unsold": 0, "unsold_cr": 0, "body": None, "ship": None, "footfall": {}}
+       "signals": {}, "genuses": {}, "done": {}, "unsold": 0, "unsold_cr": 0, "body": None, "ship": None, "footfall": {}, "hechas": []}
 cur_st = {}          # ultimo Status.json leido (posicion en el planeta)
 
 def bio_reset_sample():
@@ -263,7 +263,7 @@ def handle_bio(e):
     elif ev == "Liftoff":
         bio["ship"] = None
     if ev in ("LeaveBody", "FSDJump", "CarrierJump"):
-        bio["body"] = bio["ship"] = None; bio_reset_sample()
+        bio["body"] = bio["ship"] = None; bio_reset_sample(); bio["hechas"] = []   # v1.0b25
     elif ev == "ScanOrganic":
         key = (e.get("Genus") or "").replace("$Codex_Ent_", "").replace("_Genus_Name;", "")
         sp = e.get("Species_Localised") or e.get("Species")
@@ -272,6 +272,11 @@ def handle_bio(e):
         bio.update(genus=e.get("Genus_Localised") or key, variant=e.get("Variant_Localised"),
                    range=BIO_RANGE.get(key, 100))
         if e.get("ScanType") == "Analyse":
+            p3 = list(bio["pts"][-2:])                          # v1.0b25: 3.ª muestra y especie terminada
+            if LIVE[0] and cur_st.get("Latitude") is not None:
+                p3.append([cur_st["Latitude"], cur_st["Longitude"]])
+            if p3:
+                bio["hechas"] = (bio["hechas"] + [{"sp": sp, "pts": [[round(a_, 6), round(b_, 6)] for a_, b_ in p3]}])[-12:]
             bio.update(step=3, pts=[]); bio["unsold"] += 1
             v, _ = bio_value(sp)
             if v:
@@ -292,6 +297,8 @@ def handle_bio(e):
         bio["footfall"][e.get("BodyName")] = e["WasFootfalled"]
     elif ev in ("SellOrganicData", "Died"):
         bio["unsold"] = bio["unsold_cr"] = 0
+        if ev == "Died":
+            bio["hechas"] = []                                  # v1.0b25
         for s_ in e.get("BioData") or []:
             nm = s_.get("Species_Localised") or s_.get("Species")
             if nm and s_.get("Value"):
@@ -344,7 +351,7 @@ def bio_pkt(st):
     body = st.get("BodyName") or bio["body"]
     return {"body": body, "signals": bio["signals"].get(body), "genuses": bio["genuses"].get(body, []),
             "done": sorted(bio["done"].get(body, [])), "species": bio["species"], "genus": bio["genus"],
-            "variant": bio["variant"], "step": bio["step"], "range": bio["range"], "pts": bio["pts"][-3:],
+            "variant": bio["variant"], "step": bio["step"], "range": bio["range"], "pts": bio["pts"][-3:], "hechas": bio["hechas"],
             "unsold": bio["unsold"], "lat": st.get("Latitude"), "lon": st.get("Longitude"), "R": st.get("PlanetRadius"),
             "ship": bio["ship"], "hdg": st.get("Heading"),
             "value": bio_value(bio["species"])[0], "exact": bio_value(bio["species"])[1],
@@ -2598,7 +2605,7 @@ def day_check():
 
 
 # ---------- v0.96 ----------
-SENDER_VER = "v1.0b24"
+SENDER_VER = "v1.0b25"
 v096 = {"uncl_t0": None, "pp": [], "eng": None}
 
 def _v096_load():

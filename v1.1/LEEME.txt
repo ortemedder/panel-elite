@@ -1,5 +1,11 @@
 PANEL ELITE v2.6  ·  version completa (sin parches)
 =====================================================
+v2.6b:   CIERRE DE LA v2.6 (parte 73). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         SENDER v1.0b25 en los dos PCs: copia pc_ortem/elite_sender.py o pc_korzo/elite_sender.py, o
+         python patch_sender_v100b25.py elite_sender.py (sobre el b24, no pierde la IP).
+         - MAPA de EXOBIOLOGIA: las especies terminadas quedan marcadas con sus 3 muestras (1, 2, 3) en color
+           apagado y «OK nombre» hasta dejar el planeta (o morir). Se apaga en ALERTAS > MAPA EXOBIO: MUESTRAS TERMINADAS.
+         - Prueba: desarrollo/herramientas/capturar_exobio_v26b.py
 v2.6:    PLANETAS CON BIO Y MINERIA (parte 72). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
          SENDER v1.0b24 en los dos PCs: copia pc_ortem/elite_sender.py o pc_korzo/elite_sender.py, o
          python patch_sender_v100b24.py elite_sender.py (sobre el b23, no pierde la IP).
