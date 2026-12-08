@@ -1,5 +1,15 @@
 PANEL ELITE v2.6  ·  version completa (sin parches)
 =====================================================
+v2.7:    AHORRO CPU (parte 74). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip. El sender NO cambia (v1.0b25).
+         Dos interruptores en AJUSTES > OPCIONES > ALERTAS, encendidos de fabrica:
+         - AHORRO CPU: DIBUJAR SOLO SI CAMBIA: HDMI en FPS AUTO con pantalla quieta solo se dibuja con datos nuevos,
+           toques, cambio de pantalla o avisos (si no, 1 vez por segundo); paquetes del sender repetidos no se vuelven
+           a leer; el panel de 480x320 que no se ve (sin pantalla pequena, HDMI en 4 CUADROS, sin EMITIR) va a ~3/s.
+           Las pantallas que se mueven (combate, mapas, exobio, candado, espera...) siguen igual.
+         - AHORRO CPU: REPOSO SIN JUEGO (5 MIN): sin datos nuevos ni toques en 5 min, todo a 1 imagen por segundo;
+           sale al tocar o al llegar un dato distinto.
+         - Cada 10 min, en AJUSTES > LOG: paquetes iguales %, imagenes por segundo de HDMI y panel, y si esta en reposo.
+         - Prueba: desarrollo/herramientas/probar_ahorro_v27.py (HDMI quieta 3,3 -> 0,8/s; panel 9,8 -> 3,3/s; reposo 1/s).
 v2.6b:   CIERRE DE LA v2.6 (parte 73). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
          SENDER v1.0b25 en los dos PCs: copia pc_ortem/elite_sender.py o pc_korzo/elite_sender.py, o
          python patch_sender_v100b25.py elite_sender.py (sobre el b24, no pierde la IP).
