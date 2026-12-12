@@ -1,5 +1,19 @@
-PANEL ELITE v2.9  ·  version completa (sin parches)
-=====================================================
+PANEL ELITE v2.10  ·  version completa (sin parches)
+======================================================
+v2.10:   AUTOSALTO: MAS INFO (parte 77). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         El sender NO cambia (v1.0b25). AUTOSALTO v2.0 beta 4 en el PC (el AS2 lleva lo del lanzador y acepta PAUSA/SEGUIR).
+         3 NAVEGACION > AUTOSALTO dibujado a 1280x800 de verdad:
+         - PROCESO con el 5 NEUTRONES, FASE con sus segundos, SOBRECARGAS del viaje (y n/25 para reparar) y VISION IA.
+         - DELANTE (la mira): LIBRE verde, ESTRELLA rojo, DENTRO DEL ARO rosa, RESPLANDOR naranja, SALTANDO azul.
+         - ULTIMOS 20 SALTOS: verde normal, amarillo reposto, naranja fallo, rojo lento; raya con la media; contador.
+         - ESTE SISTEMA (cuerpos, estaciones, portanaves, valiosos, FENOMENO NOTABLE parpadeando), DISIPADORES y
+           ULTIMA DISCONFORMIDAD de VISION.
+         - RUTA (la de la v2.8) con SPANSH: punto N de M, barra y siguiente punto.
+         - Boton PAUSA / SEGUIR: va directo al autosalto (puerto 47806 del PC; acepta la IP_PANEL de sus ajustes).
+         - Con un autosalto anterior los cuadros nuevos salen con «—» y PAUSA apagado.
+         - ALERTAS: AUTOSALTO: PANTALLA NUEVA (apagado = la de la v2.9), DELANTE (MIRA), GRAFICA DE SALTOS,
+           SISTEMA, DISIPADORES Y VISION, RUTA SPANSH.
+         - Prueba: desarrollo/herramientas/capturar_autosalto_v210.py
 v2.9:    AUTOSALTO: VISION IA (parte 76). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
          El sender NO cambia (v1.0b25). AUTOSALTO v0.87 en el PC (manda el campo «vision» en el AS2).
          - En 3 NAVEGACION > AUTOSALTO, a la derecha de FASE: cuadro VISION IA con las veces que el autosalto ha
