@@ -39,6 +39,7 @@ if [ -n "$SRC" ] && [ -d "$SRC" ]; then
     cp -r "$SRC"/desarrollo/. desarrollo/ 2>/dev/null
     mkdir -p robot && cp "$SRC"/robot/*.ino robot/ 2>/dev/null
     cp "$SRC"/*.sh "$SRC"/*.py "$SRC"/LEEME.txt . 2>/dev/null
+    cp "$SRC"/HISTORIAL.txt . 2>/dev/null                 # v2.11: el HISTORIAL del proyecto también a GitHub
 else
     echo "== Sin zip de version: subo solo el panel de esta Pi"
 fi

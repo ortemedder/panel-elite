@@ -1,5 +1,18 @@
-PANEL ELITE v2.10  ·  version completa (sin parches)
+PANEL ELITE v2.11  ·  version completa (sin parches)
 ======================================================
+v2.11:   AUTOSALTO: VIAJES Y RUTAS (parte 78). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         SENDER v1.0b26 (Ortem y KORZO): python patch_sender_v100b26.py elite_sender.py (o los senders completos de
+         pc_ortem / pc_korzo, cambiando la IP si hace falta). autosalto.py NO cambia.
+         Lo mismo que la pestaña VIAJE del lanzador del autosalto: el sender lee de la carpeta de AUTOSALTO_PY
+         registro_saltos.csv, ruta_spansh.csv, spansh_progreso.json, viaje_fin.json y ruta_id.json, cada 3 s y solo si
+         cambian (como el lanzador), aunque el autosalto este parado.
+         - EN VUELO: el cuadro RUTA lleva la barra SALTOS DE LA RUTA (una casilla por salto: verde hechos, amarillo
+           el de ahora, rojo los que faltan) en lugar del punto N de M de Spansh. Sin Spansh, la ruta del juego.
+         - Boton VIAJE › arriba (donde iba la version del autosalto, que pasa al REGISTRO): pestaña VIAJE con
+           VIAJE EN CURSO / VIAJE TERMINADO / RUTA, la barra en grande con «ahora: A -> B (destino C)»,
+           RESUMEN de ESTE VIAJE o TODA LA RUTA (aunque reinicies el autosalto) y SALTO A SALTO (el mas nuevo arriba).
+         - Se apaga en ALERTAS > AUTOSALTO: VIAJES Y RUTAS (queda la pantalla de la v2.10).
+         - Prueba: desarrollo/herramientas/capturar_autosalto_v211.py
 v2.10:   AUTOSALTO: MAS INFO (parte 77). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
          El sender NO cambia (v1.0b25). AUTOSALTO v2.0 beta 4 en el PC (el AS2 lleva lo del lanzador y acepta PAUSA/SEGUIR).
          3 NAVEGACION > AUTOSALTO dibujado a 1280x800 de verdad:
