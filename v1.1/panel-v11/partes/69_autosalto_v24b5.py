@@ -33,6 +33,12 @@ TABS[0].append((230, "AUTOSALTO"))
 PARENT[230] = 0
 AS_BTN = {"iniciar": pygame.Rect(8, H - 42, 150, 36), "parar": pygame.Rect(166, H - 42, 150, 36)}
 AS_REPOST = "KGBFOAM"
+
+def as_repostable(c):
+    """¿Da combustible? Como el autosalto: las AeBe (Herbig) y las MS no; las gigantes («K_OrangeGiant») sí."""
+    c = (c or "").split("_")[0]
+    return len(c) == 1 and c in AS_REPOST
+
 AS_PELIG = ("D", "N", "H", "Su")
 
 def as_loop():
@@ -117,7 +123,7 @@ def view_autosalto(surf, d, flags, now):
     put(surf, F["btn"], (dest or "sin ruta").upper(), (x0, y0 + 48), WHITE if dest else DIM, 228)
     if cls:
         pel = cls.startswith(AS_PELIG)
-        rep = cls[:1] in AS_REPOST
+        rep = as_repostable(cls)
         put(surf, F["small"], f"estrella {cls} · " + ("PELIGROSA" if pel else "REPOSTABLE" if rep else "no repostable"),
             (x0, y0 + 68), RED if pel else GREEN if rep else DIM, 228)
     put(surf, F["tiny"], "FASE", (x0, y0 + 86), DIM)

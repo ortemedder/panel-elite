@@ -255,8 +255,9 @@ def lz_xa(L, now):
     pygame.draw.rect(L, col, box, 6, border_radius=20)
     cx, y = box.centerx, box.y + 36
     put_fit(L, ("big", "btn", "small"), a["title"], (cx, y), col if on else WHITE, box.w - 60, anchor="midtop"); y += 84
-    put_fit(L, ("clock", "num", "big", "btn"), a["big"], (cx, y), WHITE, box.w - 60, anchor="midtop")
-    y += 170 if tw_(F["clock"], a["big"]) <= box.w - 60 else 120
+    big = a.get("corto") or a["big"]             # v2.12: «big» se dice entero por la voz; «corto» es lo que se ve
+    put_fit(L, ("clock", "num", "big", "btn"), big, (cx, y), WHITE, box.w - 60, anchor="midtop")
+    y += 170 if tw_(F["clock"], big) <= box.w - 60 else 120
     for ln_ in [l for l in a["lines"] if l][:3]:
         t_, c2 = ln_ if isinstance(ln_, tuple) else (ln_, col)
         y += lz_lineas_centro(L, t_, cx, y, c2, box.w - 60, max(1, (box.bottom - 16 - y) // 58))

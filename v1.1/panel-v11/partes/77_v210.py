@@ -110,7 +110,7 @@ def a10_arriba(L, x0, x1, y, st, now):
                   xd - x0 - 250) + 14
     if cls:
         neu = cls[:1] == "N" and st.get("neu")
-        pel, rep = cls.startswith(AS_PELIG), cls[:1] in AS_REPOST
+        pel, rep = cls.startswith(AS_PELIG), as_repostable(cls)
         put(L, F["small"], f"estrella {cls} · " + ("NEUTRONES" if neu else "PELIGROSA" if pel else
             "REPOSTABLE" if rep else "no repostable"), (xx, y2), BLUE if neu else RED if pel else GREEN if rep else DIM,
             xd - xx - 16)
@@ -135,6 +135,18 @@ def a10_arriba(L, x0, x1, y, st, now):
     put(L, F["btn"], (f"{tmp} %" if tmp is not None else "—") + (" ¡CALOR!" if st.get("calor") else ""),
         (x1, y + 20), tc, 170, anchor="topright")
 
+A10_CORTAS = {"Buscando repostable en el mapa": "Busca repostable", "Buscando la estrella para repostar": "Busca la estrella",
+              "Trazando desvio a repostar": "Desvío a repostar", "Esperando ruta a mano": "Espera tu ruta",
+              "Proceso 3: escapando de la estrella": "Escapando", "Yendo al fleet carrier": "Va al portanaves",
+              "Fleet carrier: en pausa": "Pausa: portanaves"}
+
+def a10_fase_txt(fase, seg, normal, ancho):
+    """La fase con sus segundos. Si no cabe, sin lo normal o con el nombre corto: los segundos se ven siempre."""
+    fc = fase.split(": ", 1)[1] if fase.lower().startswith("proceso ") and ": " in fase else fase
+    t = "" if seg is None else f" · {seg} s"
+    op = [fc + t + (f" (normal {normal:.0f} s)" if normal else ""), fc + t, A10_CORTAS.get(fase, fc) + t]
+    return next((o for o in op if tw_(F["small"], o) <= ancho), op[-1])
+
 def a10_proceso(L, x0, x1, y, h, st, now):
     a10_caja(L, (x0, y, x1 - x0, h), "PROCESO")
     pr, x = str(st.get("proc") or ""), x0 + 14
@@ -145,7 +157,7 @@ def a10_proceso(L, x0, x1, y, h, st, now):
         lab = f"{n_} {t_}"
         w = tw_(F["tiny"], lab) + 14
         r = pygame.Rect(x, yc - hs // 2 - 5, w, hs + 10)
-        if pr == n_:
+        if pr == n_ and not st.get("fin"):
             pygame.draw.rect(L, cols[n_], r, border_radius=6)
             put(L, F["tiny"], lab, r.center, BLACK, anchor="center")
         else:
@@ -179,8 +191,7 @@ def a10_proceso(L, x0, x1, y, h, st, now):
         seg = int(now - AS_FT["t0"]) if AS_FT["fase"] == fase and AS_FT["t0"] else 0
         lento = as28_lento(fase, seg) and not st.get("fin")
         s, n = AS_FT["med"].get(fase, (0.0, 0))
-        fc = fase.split(": ", 1)[1] if fase.lower().startswith("proceso ") and ": " in fase else fase
-        txt = fc + ("" if st.get("fin") else f" · {seg} s") + (f" (normal {s / n:.0f} s)" if lento else "")
+        txt = a10_fase_txt(fase, None if st.get("fin") else seg, s / n if lento else 0, xr - x - 8)
         put(L, F["small"], txt, (x, y + 6 + F["tiny"].get_height()),
             (RED if int(now * 2) % 2 else ORANGE) if lento else WHITE, xr - x - 8)
 

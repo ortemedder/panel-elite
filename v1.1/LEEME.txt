@@ -1,5 +1,24 @@
-PANEL ELITE v2.11b  ·  version completa (sin parches)
+PANEL ELITE v2.12  ·  version completa (sin parches)
 ======================================================
+v2.12:   AUTOSALTO: MOTIVO, LLEGADA Y TIEMPOS (parte 80). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         SENDER v1.0b28 en los PCs: copia patch_sender_v100b28.py a la carpeta del sender y
+         python patch_sender_v100b28.py elite_sender.py (sobre el b27; no pierde tus rutas). O copia el
+         elite_sender.py completo de pc_ortem / pc_korzo. autosalto.py NO cambia (probado con la v2.0 beta 155).
+         - POR QUE SE HA PARADO: EN VUELO (en la barra DELANTE) y VIAJE (en el cartel) dicen el motivo: rojo problema,
+           gris parado por ti, verde destino. Antes un problema salia como TERMINADO. Con aviso de voz (y al robot) si es
+           un problema o si espera a que traces la ruta a mano.
+         - LO QUE FALTA DE TODA LA RUTA: saltos y hora de llegada al destino final (aproximada: con los viajes de Ortem
+           falla un 11 % de media). Lo del tramo del juego sigue arriba a la derecha del cuadro RUTA.
+         - ANILLO VERDE: usa el limite de repostaje del propio autosalto (30 %; el panel aun contaba con el 40 %).
+         - TIEMPO POR FASE en VIAJE, encima de INICIAR: la media por salto de cada fase, de este viaje o de la ruta.
+         - Se apagan en ALERTAS: AUTOSALTO: AVISO SI SE PARA · MOTIVO Y LLEGADA · TIEMPO POR FASE.
+         - SENDER: busca solo la carpeta del autosalto (si hay varias copias, la ultima usada) y le pone la IP de la Pi en
+           su mis_ajustes.json (copia en mis_ajustes.json.bak). Apunta cada parada en autosalto_paradas.csv, a su lado.
+         - INICIAR arranca con las casillas del lanzador (neutrones, reparar...) si el autosalto guarda
+           autosalto_arranque.json (beta 156). Si no, arranca como antes y lo dice en el REGISTRO.
+         - Arreglos: las fases largas ya no tapan sus segundos, al parar no queda un PROCESO encendido y las estrellas
+           AeBe y MS no salen como repostables (igual que en el autosalto).
+         - Pruebas: desarrollo/herramientas/probar_v212.py, probar_sender_b28.py y capturar_autosalto_v212.py
 v2.11b:  ARREGLOS DE LA REVISION DEL CODIGO (parte 79). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
          SENDER v1.0b27 en los dos PCs: copia patch_sender_v100b27.py a la carpeta del sender y
          python patch_sender_v100b27.py elite_sender.py (sobre el b26; no pierde tus rutas y actualiza tambien

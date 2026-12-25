@@ -1,5 +1,5 @@
 HISTORIAL DEL PROYECTO - PANEL ELITE DANGEROUS (Raspberry Pi)
-CMDR ORTEM ED DER y Claude · del 28/10/2026 al 25/12/2026 · versión actual v2.11b · sender v1.0b27 · autosalto v2.0 beta 49
+CMDR ORTEM ED DER y Claude · del 28/10/2026 al 25/12/2026 · versión actual v2.12 · sender v1.0b28 · autosalto v2.0 beta 155
 =========================================================================================
 Léelo antes de empezar. Lo vivo del día a día (qué falta, qué está aprobado) está en el doc del proyecto
 claude/pendiente.md; aquí va lo estable: qué es, equipos, reglas, cómo se trabaja y la lista de versiones.
@@ -14,6 +14,8 @@ claude/pendiente.md; aquí va lo estable: qué es, equipos, reglas, cómo se tra
     pygame directamente en el framebuffer. Autosalto: UDP 47805 (proyecto aparte, repo autosalto-elite); desde la
     v2.10 el panel le manda PAUSA / SEGUIR directo al puerto 47806 del PC. Desde la v2.11 el sender lee además los
     archivos de viajes y rutas de la carpeta del autosalto (lo de la pestaña VIAJE del lanzador) y los manda en «asviaje».
+    Desde la v2.12 también por qué se paró, lo que falta de toda la ruta y su límite de repostaje; busca solo la carpeta
+    del autosalto y le pone la IP de la Pi en IP_PANEL (mis_ajustes.json).
   - La pantalla pequeña Kuman 3,5" (480x320) ya NO se usa (se fue al radar ESP32). El panel aún dibuja por dentro
     la pantalla de 480x320 (la usan la lógica de avisos y el modo HDMI PANEL): se quitará en la v3.0.
 
@@ -86,6 +88,12 @@ claude/pendiente.md; aquí va lo estable: qué es, equipos, reglas, cómo se tra
   - Autosalto (AS2 por UDP 47805, 1/s): desde la v2.0 beta 4 lleva también lo del lanzador (mira, últimos saltos,
     este sistema, disipadores, sobrecargas, Spansh, VISION). Órdenes al 47806: PARAR, PAUSA, SEGUIR (solo de 127.0.0.1
     o de su IP_PANEL).
+  - Final del autosalto: la última fase es «Terminado» tanto si hay un problema como si se cierra el juego («Parado» si lo
+    para él o hay motivo, «Error» si falla el programa). El motivo está en autosalto_fin.json {"t", "tipo": destino |
+    parado | problema, "motivo"} (beta 150 o más; lo borra al arrancar). El lanzador pasa sus casillas como argumentos
+    (--neutrones, --reparar...): INICIAR del panel solo las sabe con autosalto_arranque.json {"exe", "args"} (beta 156).
+  - Registro de 1.020 saltos (12 al 24/12/2026): los que llevan sobrecarga son el 74 % del tiempo (mediana 2:45 contra
+    0:55); en 537 de 553 estrellas N la consigue. Reposta por debajo del 30 % (REPOSTAR_SI, desde la beta 24).
   - Archivos del autosalto (carpeta de AUTOSALTO_PY) para la pestaña VIAJE: registro_saltos.csv (con «;»: viaje, hora,
     sistema, estrella, al, segundos, combustible, repostado, sobrecarga, fallo, consumo, reparados, ruta),
     ruta_spansh.csv, spansh_progreso.json {"ultimo"}, viaje_fin.json {viaje, hora, destino, segundos} y
@@ -313,6 +321,7 @@ claude/pendiente.md; aquí va lo estable: qué es, equipos, reglas, cómo se tra
  2.10     AUTOSALTO a 1280x800: PROCESO 5 NEUTRONES y SOBRECARGAS, DELANTE (mira), gráfica de los ÚLTIMOS 20 SALTOS, ESTE SISTEMA, DISIPADORES, última disconformidad VISION, RUTA SPANSH y botón PAUSA / SEGUIR; necesita el autosalto v2.0 beta 4; cada parte se apaga en ALERTAS
  2.11     AUTOSALTO: VIAJES Y RUTAS como la pestaña VIAJE del lanzador: barra de SALTOS DE LA RUTA (verde hechos, amarillo ahora, rojo faltan), pestaña VIAJE con VIAJE EN CURSO / TERMINADO, RESUMEN de ESTE VIAJE o TODA LA RUTA y SALTO A SALTO; se actualiza cada 3 s si cambia, como el lanzador, aunque el autosalto esté parado; sender v1.0b26; ALERTAS > AUTOSALTO: VIAJES Y RUTAS
  2.11b    Arreglos: la web (EMITIR) se engancha sola si el panel se reinicia o se corta la red, sin F5; los ajustes ya no se pierden si se va la luz al guardar; sender v1.0b27: dice por qué no envía, ENVIANDO solo si envía de verdad y PI_IP en AUTO
+ 2.12     AUTOSALTO: dice por qué se ha parado (rojo si es un problema, con aviso de voz) y avisa si espera la ruta a mano; saltos y hora de llegada de toda la ruta; el anillo verde usa el límite de repostaje del autosalto (30 %); TIEMPO POR FASE en VIAJE; sender v1.0b28: busca solo la carpeta del autosalto, le pone la IP de la Pi e INICIAR usa las casillas del lanzador (autosalto beta 156)
 
 9. CARPETA subidos/
   Lo que Ortem subió durante el desarrollo: sus controles (ortem.4.2.binds), journals de Operations y de combate

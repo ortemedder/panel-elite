@@ -415,7 +415,7 @@ def draw_xa_base(surf, now):
     pygame.draw.rect(surf, col, box, 3, border_radius=8)
     cx, y = box.centerx, box.y + 16
     put_fit(surf, ("big", "btn", "small"), a["title"], (cx, y), col if on else WHITE, box.w - 20, anchor="midtop"); y += 36
-    put_fit(surf, ("num", "big", "btn"), a["big"], (cx, y), WHITE, box.w - 20, anchor="midtop"); y += 52
+    put_fit(surf, ("num", "big", "btn"), a.get("corto") or a["big"], (cx, y), WHITE, box.w - 20, anchor="midtop"); y += 52
     for ln_ in [l for l in a["lines"] if l][:3]:
         t_, c2 = ln_ if isinstance(ln_, tuple) else (ln_, col)
         y += put_wrap(surf, t_, (cx, y), c2, box.w - 20, max(1, (box.bottom - 6 - y) // 22))

@@ -91,7 +91,7 @@ def a10_arriba(L, x0, x1, y, st, now):
                   xd - x0 - 250) + 14
     if cls:
         neu = cls[:1] == "N" and st.get("neu")
-        pel, rep = cls.startswith(AS_PELIG), cls[:1] in AS_REPOST
+        pel, rep = cls.startswith(AS_PELIG), as_repostable(cls)
         put(L, F["small"], f"estrella {cls} · " + ("NEUTRONES" if neu else "PELIGROSA" if pel else
             "REPOSTABLE" if rep else "no repostable"), (xx, y2), BLUE if neu else RED if pel else GREEN if rep else DIM,
             xd - xx - 16)
@@ -145,7 +145,7 @@ def a10_ruta(L, r, d, st, now):
     st2 = dict(st, sp={"n": 1, "h": 0, "sig": None})   # reserva el hueco de la derecha (lo tapo abajo)
     _a10_ruta_v210(L, r, d, st2, now)
     xs_ = int(r.x + r.w * 0.52) + 40
-    pygame.draw.rect(L, BLACK, (xs_ - 4, r.y + 8, r.right - 10 - xs_, r.h - 14))
+    pygame.draw.rect(L, BLACK, (xs_ - 4, r.y + 11, r.right - 10 - xs_, r.h - 17))
     y = r.y + 14
     hs = F["small"].get_height()
     xx = xs_ + put(L, F["small"], "SALTOS", (xs_, y), ORANGE) + 12
