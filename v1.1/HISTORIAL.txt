@@ -1,5 +1,5 @@
 HISTORIAL DEL PROYECTO - PANEL ELITE DANGEROUS (Raspberry Pi)
-CMDR ORTEM ED DER y Claude · del 28/10/2026 al 14/12/2026 · versión actual v2.11 · sender v1.0b26 · autosalto v2.0 beta 49
+CMDR ORTEM ED DER y Claude · del 28/10/2026 al 25/12/2026 · versión actual v2.11b · sender v1.0b27 · autosalto v2.0 beta 49
 =========================================================================================
 Léelo antes de empezar. Lo vivo del día a día (qué falta, qué está aprobado) está en el doc del proyecto
 claude/pendiente.md; aquí va lo estable: qué es, equipos, reglas, cómo se trabaja y la lista de versiones.
@@ -18,7 +18,10 @@ claude/pendiente.md; aquí va lo estable: qué es, equipos, reglas, cómo se tra
     la pantalla de 480x320 (la usan la lógica de avisos y el modo HDMI PANEL): se quitará en la v3.0.
 
 2. EQUIPOS
-  - Ortem: Raspberry Pi 4 (4 GB) "PI4ELITE", 192.168.0.94, usuario ortem, Raspberry Pi OS Lite 64 bits.
+  - Ortem: Raspberry Pi 4 (4 GB) "PI4ELITE", usuario ortem, Raspberry Pi OS Lite 64 bits. En Madrid 192.168.0.94;
+    desde el 18/12/2026 en el pueblo, 192.168.1.183, por cable y SIN pantalla (la HDMI está forzada a 1280x800 en
+    cmdline.txt): se ve y se maneja con EMITIR en http://192.168.1.183:8080, que se enciende siempre al arrancar
+    (~/panel-v11/emitir_on.py y elite-panel.service.d/emitir.conf). PC del pueblo: el sender en D:\panel\sender_pc.
     Servicio elite-panel, código en ~/panel-v11. Monitor HDMI de 10" a 1280x800. OLED pequeña y ventilador con
     oled.service (~/luma-env + ~/oled_stats.py: no borrar). Copia completa los días pares a la Orange Pi 2W de casa
     (root@192.168.0.188:copias_pi4elite) con copia_si_toca.sh; SD nueva: instalar_desde_cero.sh
@@ -37,7 +40,8 @@ claude/pendiente.md; aquí va lo estable: qué es, equipos, reglas, cómo se tra
     y su entrada al principio de v1.1/LEEME.txt. La copia del código anterior la hace actualizar_v11.sh (~/panel-v11/copias).
   - La CPU de la Pi importa: todo lo extra se puede activar y desactivar (ALERTAS, CAMBIO AUTO u OPCIONES).
   - Se entrega un zip completo panel_vX.zip (carpeta v1.1 del repo). Patrón de los senders: patch_sender_v100bNN.py
-    (sobre la versión anterior, no pierde la IP) y los dos senders completos (pc_ortem y pc_korzo).
+    (sobre la versión anterior, no pierde la IP) y los dos senders completos (pc_ortem y pc_korzo), con
+    control_sender.pyw (la ventana) desde la v2.11b. pc_ortem lleva PI_IP = "AUTO" y PI_CASAS (pueblo y Madrid).
   - Sistemas de CDSN con "fuera": true o inf == 0 en faccion.json: no contarlos ni mostrarlos (como mucho en
     «Sistemas perdidos»). El escucha no se toca desde este proyecto.
   - El autosalto tiene su propio hilo/proyecto: lo que se cambie aquí en autosalto.py se lleva allí.
@@ -308,6 +312,7 @@ claude/pendiente.md; aquí va lo estable: qué es, equipos, reglas, cómo se tra
  2.9      AUTOSALTO: cuadro VISION IA junto a FASE con las veces que el autosalto ha usado el modelo de visión en la gráfica (autosalto v0.87); ALERTAS > AUTOSALTO: VISION IA
  2.10     AUTOSALTO a 1280x800: PROCESO 5 NEUTRONES y SOBRECARGAS, DELANTE (mira), gráfica de los ÚLTIMOS 20 SALTOS, ESTE SISTEMA, DISIPADORES, última disconformidad VISION, RUTA SPANSH y botón PAUSA / SEGUIR; necesita el autosalto v2.0 beta 4; cada parte se apaga en ALERTAS
  2.11     AUTOSALTO: VIAJES Y RUTAS como la pestaña VIAJE del lanzador: barra de SALTOS DE LA RUTA (verde hechos, amarillo ahora, rojo faltan), pestaña VIAJE con VIAJE EN CURSO / TERMINADO, RESUMEN de ESTE VIAJE o TODA LA RUTA y SALTO A SALTO; se actualiza cada 3 s si cambia, como el lanzador, aunque el autosalto esté parado; sender v1.0b26; ALERTAS > AUTOSALTO: VIAJES Y RUTAS
+ 2.11b    Arreglos: la web (EMITIR) se engancha sola si el panel se reinicia o se corta la red, sin F5; los ajustes ya no se pierden si se va la luz al guardar; sender v1.0b27: dice por qué no envía, ENVIANDO solo si envía de verdad y PI_IP en AUTO
 
 9. CARPETA subidos/
   Lo que Ortem subió durante el desarrollo: sus controles (ortem.4.2.binds), journals de Operations y de combate

@@ -1,5 +1,20 @@
-PANEL ELITE v2.11  ·  version completa (sin parches)
+PANEL ELITE v2.11b  ·  version completa (sin parches)
 ======================================================
+v2.11b:  ARREGLOS DE LA REVISION DEL CODIGO (parte 79). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         SENDER v1.0b27 en los dos PCs: copia patch_sender_v100b27.py a la carpeta del sender y
+         python patch_sender_v100b27.py elite_sender.py (sobre el b26; no pierde tus rutas y actualiza tambien
+         control_sender.pyw). O copia los dos ficheros completos de pc_ortem / pc_korzo. autosalto.py NO cambia.
+         - EMITIR: la pagina del PC se engancha sola si el panel o la Pi se reinician o se corta la red (antes, F5).
+           Una franja abajo dice por que no hay imagen: SIN CONEXION CON LA PI, EMITIR APAGADO o YA HAY 3 MIRANDO.
+         - AJUSTES: si se va la luz justo al guardar ya no se pierden (se escriben aparte y se cambian de golpe).
+         - SENDER: dice por que no envia (no encuentra el juego, sin red, buscando el panel o un error) y la ventana
+           control_sender pone ENVIANDO solo si los datos salen de verdad; si no, SIN ENVIAR y el motivo.
+           Sin red al arrancar ya no se cierra.
+         - SENDER de Ortem: PI_IP = "AUTO": empieza por la IP conocida de la Pi que sea de esa red (PI_CASAS: pueblo
+           192.168.1.183 y Madrid 192.168.0.94) y, si la Pi se anuncia con otra, se cambia sola. KORZO sigue con su IP.
+         - Scripts: al actualizar dice la version buena (decia «Arrancado el panel v2.5») y subir_v11.sh sube tambien
+           control_sender.pyw.
+         - Pruebas: desarrollo/herramientas/probar_v211b.py y probar_sender_b27.py
 v2.11:   AUTOSALTO: VIAJES Y RUTAS (parte 78). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
          SENDER v1.0b26 (Ortem y KORZO): python patch_sender_v100b26.py elite_sender.py (o los senders completos de
          pc_ortem / pc_korzo, cambiando la IP si hace falta). autosalto.py NO cambia.

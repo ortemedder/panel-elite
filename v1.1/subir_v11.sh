@@ -35,6 +35,8 @@ if [ -n "$SRC" ] && [ -d "$SRC" ]; then
     mkdir -p pc_ortem pc_korzo escucha-pueblo desarrollo
     cp "$SRC"/pc_ortem/*.py pc_ortem/ 2>/dev/null
     cp "$SRC"/pc_korzo/*.py pc_korzo/ 2>/dev/null
+    cp "$SRC"/pc_ortem/*.pyw pc_ortem/ 2>/dev/null           # v2.11b: y la ventana del sender (control_sender.pyw)
+    cp "$SRC"/pc_korzo/*.pyw pc_korzo/ 2>/dev/null
     cp "$SRC"/escucha-pueblo/*.py escucha-pueblo/ 2>/dev/null
     cp -r "$SRC"/desarrollo/. desarrollo/ 2>/dev/null
     mkdir -p robot && cp "$SRC"/robot/*.ino robot/ 2>/dev/null

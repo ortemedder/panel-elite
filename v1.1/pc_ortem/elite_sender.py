@@ -3,7 +3,8 @@
 # Ejecutar en el PC de juego (Windows):  python elite_sender.py
 import sys, json, socket, time, glob, os, calendar, traceback, threading, urllib.request, urllib.parse, math, zlib
 
-PI_IP = "192.168.0.94"   # IP de la Raspberry Pi (PI4ELITE)
+PI_IP = "AUTO"           # AUTO = busca la Pi sola; para fijarla, su IP entre comillas: "192.168.1.183"
+PI_CASAS = ["192.168.1.183", "192.168.0.94"]   # IPs conocidas de la Pi: con AUTO empieza por la que sea de la red de este PC
 PORT = 5005
 EDMC_AUTO = True         # v1.0b19: abrir EDMarketConnector (Inara) al arrancar el juego si no está abierto
 EDMC_EXE = ""              # vacío = lo busco solo; si no, la ruta, p. ej. r"D:\Juegos\EDMarketConnector\EDMarketConnector.exe"
@@ -402,6 +403,18 @@ HEAVY = ("outfit", "mktall", "rutaext", "matsall", "colonia", "colsys", "colbuy"
          "exdiary", "ranks", "routeinfo", "ppme", "dest", "mycg", "friends", "binds", "inara", "naves", "viajes", "sysbio", "asviaje")
 _heavy, _full, last_size = {}, [0.0], [0]
 
+# ---- v1.0b27: se apunta si el envío ha salido; un fallo de red ya no se calla ni cierra el sender ----
+ENVIO = {"ok": 0.0, "red": None}                             # hora del último envío que salió / error de red si lo hay
+
+def manda(data):
+    try:
+        sock.sendto(data, (PI_IP, PORT))
+    except OSError as e:
+        ENVIO["red"] = e
+        return False
+    ENVIO["ok"], ENVIO["red"] = time.time(), None
+    return True
+
 def send(obj):
     if not PI_IP:
         return                                               # v1.0b18: aún no se ha encontrado el panel
@@ -423,7 +436,7 @@ def send(obj):
     if "Flags" in obj:
         last_size[0] = len(data)
     if len(data) < 60000:
-        sock.sendto(data, (PI_IP, PORT))
+        manda(data)
     elif "Flags" in obj:
         send_split(out)
 
@@ -2729,7 +2742,7 @@ def day_check():
 
 
 # ---------- v0.96 ----------
-SENDER_VER = "v1.0b26"
+SENDER_VER = "v1.0b27"
 v096 = {"uncl_t0": None, "pp": [], "eng": None}
 
 def _v096_load():
@@ -3065,17 +3078,14 @@ def send_split(out):
     for p in parts:
         data = b"Z" + zlib.compress(json.dumps(p).encode(), 6)
         if len(data) < 60000:
-            try:
-                sock.sendto(data, (PI_IP, PORT))
-            except OSError as e:
-                print("Error enviando:", e, flush=True)
+            manda(data)
         elif "viajes" in p and isinstance(p["viajes"], dict):
             vj = dict(p["viajes"])                       # VIAJES enorme: quita primero TODO y luego 3 MESES
             for per in sorted(vj, key=lambda x: {"all": 0, "todo": 0, "90": 1}.get(str(x), 9)):
                 vj.pop(per, None)
                 data = b"Z" + zlib.compress(json.dumps({"viajes": vj}).encode(), 6)
                 if len(data) < 60000:
-                    sock.sendto(data, (PI_IP, PORT))
+                    manda(data)
                     if "vj_cut" not in _split_warn:
                         _split_warn.add("vj_cut"); print("AVISO: VIAJES muy grande, sin el periodo", per, flush=True)
                     break
@@ -3620,12 +3630,49 @@ def handle(e):
 
 _v096_load()
 
-# ---- v1.0b18: autodescubrimiento del panel (la Pi se anuncia por UDP 5007) ----
-HOLA_PORT = 5007
+# ---- v1.0b18 y b27: encontrar el panel (la Pi se anuncia en la red cada 5 s por UDP 5007) ----
+HOLA_PORT, HOLA_T0 = 5007, time.time()
 PI_AUTO = PI_IP.strip().upper() in ("", "AUTO")
 if PI_AUTO:
     PI_IP = ""
 PANELES = {}                                                 # ip -> (hora, versión, cmdr)
+
+def mi_ip_hacia(ip):
+    """La IP con la que este PC sale hacia esa otra (no manda nada)."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as so:
+            so.connect((ip, PORT))
+            return so.getsockname()[0]
+    except OSError:
+        return ""
+
+def misma_red(ip):
+    return mi_ip_hacia(ip).rsplit(".", 1)[0] == ip.rsplit(".", 1)[0]
+
+def pi_conocida(now):
+    """AUTO y aún sin panel: la IP conocida de la Pi que sea de esta red; a los 10 s sin noticias, la primera."""
+    global PI_IP
+    if PI_IP or not PI_AUTO:
+        return
+    PI_IP = next((x for x in PI_CASAS if misma_red(x)), "") or (PI_CASAS[0] if PI_CASAS and now - HOLA_T0 > 10 else "")
+
+def panel_elige(now):
+    """A qué panel se manda, con los que se han anunciado en el último minuto.
+    IP fija: solo cambia si ese panel se anunciaba y lleva 60 s callado (igual que en la b18).
+    AUTO: el de tu comandante. El de otro comandante solo si no hay ninguna IP conocida y en 12 s no aparece el tuyo."""
+    vivos = {ip: p for ip, p in list(PANELES.items()) if now - p[0] < 60}
+    mio = (ranks.get("cmdr") or "").strip().lower()
+    mios = [ip for ip, p in vivos.items() if mio and p[2].strip().lower() == mio]
+    if PI_IP in vivos and (not PI_AUTO or PI_IP in mios or not mios):
+        return PI_IP
+    if PI_IP and PI_IP not in PANELES and (not PI_AUTO or now - HOLA_T0 < 8):
+        return PI_IP                                         # IP fija, o la conocida que aún no ha tenido tiempo de anunciarse
+    otros = mios or (list(vivos) if not PI_AUTO or (not PI_IP and now - HOLA_T0 > 12) else [])
+    return max(otros, key=lambda ip: vivos[ip][0]) if otros else PI_IP
+
+def panel_contesta(now):
+    p = PANELES.get(PI_IP)
+    return bool(p and now - p[0] < 20)
 
 def hola_loop():
     global PI_IP
@@ -3640,25 +3687,21 @@ def hola_loop():
         try:
             data, addr = so.recvfrom(256)
         except OSError:
+            time.sleep(0.5)
             continue
         if not data.startswith(b"ELITEPANEL-HOLA|"):
             continue
         ver, cmdr = (data[16:].decode("utf-8", "ignore").split("|") + ["", ""])[:2]
-        ip, now = addr[0], time.time()
-        PANELES[ip] = (now, ver, cmdr)
-        if ip == PI_IP:
-            continue
-        cur = PANELES.get(PI_IP)
-        if PI_IP and ((cur is None and not PI_AUTO) or (cur and now - cur[0] < 60)):
-            continue                                         # el panel de siempre sigue ahí (o es una IP fija sin aviso)
-        mio = (ranks.get("cmdr") or "").lower()
-        if mio and cmdr.lower() != mio and any(c.lower() == mio and now - t < 60 for t, _, c in PANELES.values()):
-            continue                                         # hay otro panel de tu comandante: ese manda
-        antes = PI_IP
-        PI_IP = ip
-        print(time.strftime("%H:%M:%S"), "PANEL ENCONTRADO en", ip, ver, cmdr,
-              f"(antes {antes})" if antes else "", flush=True)
+        if addr[0] not in PANELES:
+            print(time.strftime("%H:%M:%S"), "PANEL EN LA RED:", addr[0], ver, cmdr, flush=True)
+        PANELES[addr[0]] = (time.time(), ver, cmdr)
+        ip, antes = panel_elige(time.time()), PI_IP
+        if ip != antes:
+            PI_IP = ip
+            print(time.strftime("%H:%M:%S"), "PANEL ENCONTRADO en", ip, *PANELES[ip][1:],
+                  f"(antes {antes})" if antes else "", flush=True)
 
+pi_conocida(time.time())
 threading.Thread(target=hola_loop, daemon=True).start()
 
 # ---- v1.0b19: abrir EDMC (Inara) si no está abierto ----
@@ -3825,6 +3868,65 @@ def sysbio_pkt():
     SB["cver"] = SB["ver"]
     return SB["cache"]
 
+# ---- v1.0b27: decir si se está enviando y, si no, por qué (en la ventana y en sender_estado.json para control_sender) ----
+ESTADO_F = os.path.join(HERE, "sender_estado.json")
+VIGILA = {"t0": 0.0, "dicho": None, "tdicho": 0.0, "tf": 0.0, "firma": None, "vistos": {}}
+
+def porque_no(ex):
+    """En palabras, por qué no sale nada hacia el panel (None = todo bien)."""
+    if ex is not None:
+        f = os.path.join(DIR, "Status.json")
+        if not os.path.isdir(DIR):
+            return f"NO ENCUENTRO LA CARPETA DEL JUEGO: {DIR} (revisa DIR, arriba en elite_sender.py)"
+        if not os.path.exists(f):
+            return f"NO ENCUENTRO EL JUEGO EN: {DIR} (abre Elite y entra en la partida)"
+        if isinstance(ex, ValueError):
+            try:
+                if not os.path.getsize(f):
+                    return "EL JUEGO AÚN NO HA ESCRITO DATOS: entra en la partida"
+            except OSError:
+                pass
+        return f"ERROR {type(ex).__name__}: {ex}"
+    if not PI_IP:
+        return "BUSCANDO EL PANEL EN LA RED: comprueba que la Pi está encendida y en la misma red que este PC"
+    if ENVIO["red"] is not None:
+        return f"SIN RED hacia {PI_IP}: {ENVIO['red']}"
+    return None
+
+def envio_estado(ex=None):
+    """Una vez por vuelta. Avisa si el fallo dura 3 s (un fichero a medio escribir no cuenta) y cuando se arregla."""
+    now, hora, V = time.time(), time.strftime("%H:%M:%S"), VIGILA
+    pi_conocida(now)
+    m = porque_no(ex)
+    traza = lambda: "".join(traceback.format_exception(type(ex), ex, ex.__traceback__))
+    if ex is not None and not isinstance(ex, (OSError, ValueError)):       # fallo del programa: siempre, 1 vez por minuto
+        k = f"{type(ex).__name__}: {ex}"[:120]
+        if now - V["vistos"].get(k, 0) > 60:
+            V["vistos"][k] = now
+            print(hora, traza(), flush=True)
+    if m is None:
+        if V["dicho"]:
+            print(hora, "ENVIANDO OTRA VEZ a", PI_IP, flush=True)
+        V["t0"], V["dicho"] = 0.0, None
+    else:
+        V["t0"] = V["t0"] or now
+        if now - V["t0"] >= 3 and m != V["dicho"] and (V["dicho"] is None or now - V["tdicho"] > 30):
+            V["dicho"], V["tdicho"] = m, now
+            print(hora, "NO ENVÍO ·", m, flush=True)
+            if isinstance(ex, (OSError, ValueError)) and m.startswith("ERROR"):
+                print(traza(), flush=True)
+    ok = V["dicho"] is None and now - ENVIO["ok"] < 5
+    firma = (ok, V["dicho"], PI_IP, panel_contesta(now))
+    if firma != V["firma"] or now - V["tf"] > 5:
+        V["firma"], V["tf"] = firma, now
+        try:
+            with open(ESTADO_F + ".tmp", "w", encoding="utf-8") as fh:
+                json.dump({"t": now, "ok": ok, "txt": V["dicho"] or "", "ip": PI_IP, "panel": firma[3], "ver": SENDER_VER},
+                          fh, ensure_ascii=False)
+            os.replace(ESTADO_F + ".tmp", ESTADO_F)
+        except OSError:
+            pass                                             # lo está leyendo la ventana: a la próxima
+
 print("Sender", SENDER_VER)
 
 print("Leyendo journals...")
@@ -3832,7 +3934,9 @@ startup_scan()
 LIVE[0] = True
 edmc_check("inicio")
 threading.Thread(target=fetch_edsm, args=(explo["system"],), daemon=True).start()
-print("Enviando a", PI_IP or "(buscando el panel en la red...)", PORT)
+print("Enviando a", PI_IP or "(buscando el panel en la red...)", PORT, "(AUTO)" if PI_AUTO else "", flush=True)
+if not PI_AUTO and PI_IP.startswith("192.168.") and mi_ip_hacia(PI_IP) and not misma_red(PI_IP):
+    print(f'OJO: {PI_IP} no es de la red de este PC ({mi_ip_hacia(PI_IP)}). Pon PI_IP = "AUTO" y buscará la Pi solo.', flush=True)
 last_info = None
 while True:
     try:
@@ -3864,6 +3968,7 @@ while True:
                "missions": sorted(([n[:60], d, x] for n, d, x in missions.values() if not x or x > now),
                                   key=lambda m: m[2] or 9e12)[:20]}
         send(pkt)
+        envio_estado()
         summary = (explo["system"], len(explo["bodies"]), len(pkt["orbits"]))
         if summary != last_info:          # solo escribe cuando cambia algo
             last_info = summary
@@ -3872,8 +3977,6 @@ while True:
             print(time.strftime("%H:%M:%S"), f"sistema: {explo['system']}  cuerpos escaneados: {len(explo['bodies'])}"
                   f"  orbitas: {len(pkt['orbits'])}  paquete: {size} bytes (comprimido {comp})" + ("  <-- DEMASIADO GRANDE" if comp >= 60000 else ""),
                   flush=True)
-    except (OSError, ValueError):
-        pass
-    except Exception:
-        traceback.print_exc()
+    except Exception as ex:
+        envio_estado(ex)
     time.sleep(0.25)
