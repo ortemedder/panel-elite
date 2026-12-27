@@ -68,6 +68,11 @@ def m2_asteroide(Z, d, flags, now):
     a = c2_marco(Z, "ASTEROIDE PROSPECTADO", f"hace {age:.0f} s" if age is not None and age >= 3 else None)
     x, w = a.x, a.w
     y = a.y - 4
+    ab = a.bottom                                          # v2.13: abajo, los hotspots del anillo donde estás
+    if hs_aqui(d) and opt_on("hotspots"):
+        ab -= 2 * (F["small"].get_height() + 4) + 8
+        pygame.draw.line(Z, DIM, (x, ab), (x + w, ab), 1)
+        hs_linea(Z, x, ab + 8, w, d, 2)
     if not last:
         put(Z, F["big"], "LANZA UN PROSPECTOR", (Z.get_width() // 2, a.y + 120), DIM, w, anchor="center")
         return
@@ -111,13 +116,13 @@ def m2_asteroide(Z, d, flags, now):
             put(Z, F["tiny"], nota, (x, y), ORANGE if edad >= 60 else DIM, w)
             y += F["tiny"].get_height() + 2
         y += 6
-    if len(ast) > 1 and y < a.bottom - 40:
+    if len(ast) > 1 and y < ab - 40:
         pygame.draw.line(Z, DIM, (x, y), (x + w, y), 1)
         y += 6
         put(Z, F["tiny"], "ÚLTIMOS ASTEROIDES", (x, y), DIM)
         y += F["tiny"].get_height() + 4
         for t_, mat, pct, c, ml, rm in ast[1:]:
-            if y + hs > a.bottom + 6:
+            if y + hs > ab + 6:
                 break
             put(Z, F["tiny"], time.strftime("%H:%M", time.localtime(t_)), (x, y + 3), DIM)
             put(Z, F["small"], f"{mat} {pct:.0f} %", (x + 90, y), WHITE, w * 0.5)

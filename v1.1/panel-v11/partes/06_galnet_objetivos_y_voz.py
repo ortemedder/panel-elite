@@ -1129,7 +1129,7 @@ Con CAMBIO AUTO (OPCIONES) el panel salta solo a la pantalla útil: al atracar, 
 - 7 EXPLORACIÓN: exploración (EDSM), sistema en movimiento, exobiología, yacimientos, diario y alienígenas.
 - 8 ESTACIÓN: atraque y ficha de la estación. Pestañas MERCADO y PORTANAVES.
 - 9 CAZA: órdenes al caza.
-- 10 MINERÍA: prospectores y refinado.
+- 10 MINERÍA: prospectores y refinado. Pestaña HOTSPOTS: los anillos más cercanos de cada mineral, con overlaps y zonas RES (toca uno para copiar su sistema en el PC).
 - 11 RESUMEN DEL DÍA: todo lo del día (toca para ver AMIGOS). Pestañas GALNET, OBJ.COM y RANGOS.
 - 12 AJUSTES: opciones, estilo, bordes, iconos, versiones, LOG, STREAM, PANTALLA, MANUAL y salir / reiniciar / apagar.
 @g Los botones de teclas usan las teclas de tu configuración del juego.

@@ -1,5 +1,20 @@
-PANEL ELITE v2.12  ·  version completa (sin parches)
+PANEL ELITE v2.13  ·  version completa (sin parches)
 ======================================================
+v2.13:   HOTSPOTS (parte 81). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         El sender NO cambia (v1.0b28) ni el robot.
+         - 10 MINERIA > pestaña HOTSPOTS: eliges un mineral y salen los anillos mas cercanos, con los OVERLAPS y las
+           zonas RES marcados. Filtros TODOS, OVERLAP, RES y CERCA DE CDSN (a 20 al o menos). Tocar un anillo copia su
+           sistema en el PC: Ctrl+V en el mapa de la galaxia.
+         - AL LLEGAR A UN ANILLO: aviso con voz (y al robot) con sus hotspots, sin lanzar sondas. Salen tambien en
+           MINERIA y en YACIMIENTOS hasta que lo sondees tu. El mismo anillo no se repite en media hora.
+         - ROBOT: «¿donde hay platino cerca?», «¿donde hay un overlap de painita?», «¿que hotspots hay aqui?».
+         - LOS DATOS: la base de EliteMining, de CMDR ViperDude (github.com/Viper-Dude/EliteMining, GPLv3), con 16.400
+           anillos. No va en este zip: la baja la Pi al minuto de arrancar (13 MB) y se queda con lo que usa (3 MB en
+           ~/panel-v11/datos_robot/hotspots.db). Mira cada 30 dias si hay otra. Ademas, los hotspots que el escucha ve en
+           los sistemas de CDSN y los anillos que sondeas tu, que se guardan y mandan sobre los demas.
+           No es en directo (hotspots de julio de 2026) y cubre sobre todo la burbuja.
+         - Se apagan en ALERTAS: HOTSPOTS: BASE DE ANILLOS (ni baja ni busca nada) y HOTSPOTS: AVISO AL LLEGAR A UN ANILLO.
+         - Pruebas: desarrollo/herramientas/probar_v213.py y capturar_hotspots_v213.py
 v2.12:   AUTOSALTO: MOTIVO, LLEGADA Y TIEMPOS (parte 80). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
          SENDER v1.0b28 en los PCs: copia patch_sender_v100b28.py a la carpeta del sender y
          python patch_sender_v100b28.py elite_sender.py (sobre el b27; no pierde tus rutas). O copia el

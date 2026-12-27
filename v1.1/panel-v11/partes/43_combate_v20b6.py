@@ -236,6 +236,9 @@ def lv_mineria(L, area, d, flags, now):
         val = sum(n * prices.get(k.lower(), 0) for k, n in (m.get("refined") or {}).items())
         put(L, F["small"], f"{rate:.0f} t/h".replace(".", ",") + (f"  ·  ~{crx(val / h)} cr/h" if val and h > 0.02 else "")
             if rate else f"{tons} t refinadas", (area.right - 14, yb), GREEN, area.w * 0.45, anchor="topright")
+    if area.w > 900 and hs_aqui(d):                        # v2.13: los hotspots del anillo donde estás
+        pygame.draw.rect(L, BLACK, (area.x + 8, yb - hs - 22, area.w - 16, hs + 14))
+        hs_linea(L, x0, yb - hs - 16, area.w - 28, d)
     cap = d.get("cargocap")
     used = sum(c for _, c in (d.get("cargo") or []))
     if cap:

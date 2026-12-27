@@ -782,8 +782,8 @@ def oido_texto(pcm, rate=16000):
         try:
             txt = pasa(vosk.KaldiRecognizer(model, rate, g))
             limpio = " ".join(w for w in txt.split() if w != "[unk]")
-            if limpio and txt.count("[unk]") <= len(limpio.split()) // 2:
-                return limpio
+            if limpio and txt.count("[unk]") <= len(limpio.split()) // 2 and not re.search(r"\b(hay|minar|mino|(solape|anillo|anillos) (de|con))( un| una)? \[unk\]", txt):
+                return limpio                              # v2.13: «dónde hay [unk]» se vuelve a oír con todo el vocabulario
         except Exception as e:
             log_exc("vosk con lista", e)
     return pasa(vosk.KaldiRecognizer(model, rate))
