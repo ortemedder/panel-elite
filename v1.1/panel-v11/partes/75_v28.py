@@ -61,17 +61,20 @@ def as28_prevision(st, nodes):
             return i
     return None
 
+def as28_fichas(st):
+    """Las fichas de PROCESO: [(número, texto, encendida)]."""
+    return [(n_, f"{n_} {t_}", str(st.get("proc")) == n_) for n_, t_ in AS28_PROCS]
+
 def as28_lineas(surf, d, st, now, y):
     """Dibuja PROCESO y RUTA desde y; devuelve la y de debajo."""
     x0, x1 = 8, W - 8
     pygame.draw.line(surf, DIM, (x0, y), (x1, y)); y += 2
     # --- PROCESO ---
     put(surf, F["tiny"], "PROCESO", (x0, y), ORANGE)
-    pr, x = st.get("proc"), x0 + 52
-    for n_, t_ in AS28_PROCS:
-        lab = f"{n_} {t_}"
+    x = x0 + 52
+    for n_, lab, act in as28_fichas(st):                 # v2.14: los 9 procesos (parte 83)
         tw = tw_(F["tiny"], lab)
-        if str(pr) == n_:
+        if act:
             pygame.draw.rect(surf, YELLOW, (x - 2, y - 1, tw + 4, 11))
             put(surf, F["tiny"], lab, (x, y), BLACK)
         else:

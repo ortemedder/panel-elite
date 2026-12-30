@@ -1,5 +1,17 @@
-PANEL ELITE v2.13b  ·  version completa (sin parches)
+PANEL ELITE v2.14  ·  version completa (sin parches)
 ======================================================
+v2.14:   AUTOSALTO: 9 PROCESOS Y MAS RAPIDO (parte 83 y las 69, 75 y 77). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         El sender NO cambia (v1.0b28) ni el robot. Va con el autosalto v2.0 beta 170.
+         - PROCESO con los 9: ademas de los 5 de antes, 6 PERDIDO EN LA N, 7 PORTANAVES, 8 ATERRIZAR y 9 RODEAR PLANETA. Los
+           apagados salen solo con su numero; el que esta en marcha, con su nombre.
+         - TIEMPO POR FASE (VIAJE): el 7, 8 y 9 cuentan en «Portanaves».
+         - DESTINO ALCANZADO dice si ha aterrizado en el portanaves o se ha quedado al lado.
+         - INICIAR del panel usa las casillas del lanzador (neutrones, reparar...) desde que arrancas una vez la beta 170 con el.
+         - MAS RAPIDO: la pantalla AUTOSALTO se dibuja unas 2 veces por segundo en vez de 7 (al momento si cambia la fase), y
+           los textos ya dibujados se guardan (8 MB como mucho).
+         - Con el autosalto beta 169 funciona todo menos el 6, el portanaves del final y las casillas de INICIAR.
+         - ALERTAS: AUTOSALTO: LOS 9 PROCESOS · AHORRO CPU: PANTALLA AUTOSALTO · AHORRO CPU: GUARDAR TEXTOS.
+         - Pruebas: desarrollo/herramientas/probar_v214.py y medir_v214.py
 v2.13b:  ARREGLOS (parte 82 y la 65). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
          El sender NO cambia (v1.0b28) ni el robot. Solo la ventana del sender (control_sender.pyw).
          - PESTAÑAS DEL MENU en la HDMI: desde la v2.4b1 no se abrian HOTSPOTS, PORTANAVES, CALCULADORA, MAPA, FLOTA, CAZA,

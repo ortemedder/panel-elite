@@ -147,17 +147,18 @@ def a10_fase_txt(fase, seg, normal, ancho):
     op = [fc + t + (f" (normal {normal:.0f} s)" if normal else ""), fc + t, A10_CORTAS.get(fase, fc) + t]
     return next((o for o in op if tw_(F["small"], o) <= ancho), op[-1])
 
+A10_PCOL = {"1": GREEN, "2": YELLOW, "3": RED, "4": PURPLE, "5": BLUE}
+
 def a10_proceso(L, x0, x1, y, h, st, now):
     a10_caja(L, (x0, y, x1 - x0, h), "PROCESO")
-    pr, x = str(st.get("proc") or ""), x0 + 14
-    cols = {"1": GREEN, "2": YELLOW, "3": RED, "4": PURPLE, "5": BLUE}
+    x = x0 + 14
+    cols = A10_PCOL
     yc = y + h // 2
     hs = F["tiny"].get_height()
-    for n_, t_ in AS28_PROCS:
-        lab = f"{n_} {t_}"
+    for n_, lab, act in as28_fichas(st):                 # v2.14: los 9 procesos (parte 83)
         w = tw_(F["tiny"], lab) + 14
         r = pygame.Rect(x, yc - hs // 2 - 5, w, hs + 10)
-        if pr == n_ and not st.get("fin"):
+        if act and not st.get("fin"):
             pygame.draw.rect(L, cols[n_], r, border_radius=6)
             put(L, F["tiny"], lab, r.center, BLACK, anchor="center")
         else:

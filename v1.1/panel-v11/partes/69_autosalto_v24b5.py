@@ -128,7 +128,7 @@ def view_autosalto(surf, d, flags, now):
             (x0, y0 + 68), RED if pel else GREEN if rep else DIM, 228)
     put(surf, F["tiny"], "FASE", (x0, y0 + 86), DIM)
     put(surf, F["btn"], st.get("fase") or "—", (x0, y0 + 96), ORANGE, 228)
-    pr = st.get("proc")
+    pr = a14_num(st) if opt_on("asnueve") else st.get("proc")      # v2.14: del 1 al 9 (parte 83)
     rep_n = st.get("repostajes") or 0
     txt = f"PROCESO {pr}" if pr else "PROCESO —"
     if rep_n:
