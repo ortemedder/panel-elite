@@ -1,9 +1,10 @@
 # Control del sender de Elite: INICIAR / PARAR con el raton (doble clic, sin consola)
-import json, os, sys, subprocess, threading, time, tkinter as tk
+import json, os, re, sys, subprocess, threading, time, tkinter as tk
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(DIR, "elite_sender.log")
 EST = os.path.join(DIR, "sender_estado.json")   # lo escribe el sender (v1.0b27) cada pocos segundos
+SND = os.path.join(DIR, "elite_sender.py")
 NOWIN = 0x08000000  # CREATE_NO_WINDOW
 PAT = "*elite_sender.*"   # coincide con elite_sender.bat y elite_sender.py
 
@@ -70,10 +71,20 @@ def accion(fn):
     estado.config(text="...", fg=GRI)
     threading.Thread(target=lambda: (fn(), time.sleep(1.5), comprobar()), daemon=True).start()
 
+def ver_carpeta():
+    """Versión del elite_sender.py que hay en la carpeta ("" si no se puede leer)."""
+    try:
+        with open(SND, encoding="utf-8", errors="replace") as f:
+            m = re.search(r'^SENDER_VER\s*=\s*["\']([^"\']+)', f.read(), re.M)
+        return m.group(1) if m else ""
+    except OSError:
+        return ""
+
 def situacion():
     """(texto, color, detalle). ENVIANDO solo si el propio sender dice que los datos están saliendo."""
+    vc = ver_carpeta()
     if not corriendo():
-        return "○ PARADO", ROJ, ""
+        return "○ PARADO", ROJ, vc
     try:
         with open(EST, encoding="utf-8") as f:
             j = json.load(f)
@@ -81,10 +92,14 @@ def situacion():
     except (OSError, ValueError, KeyError, TypeError):
         j, reciente = {}, False
     if not reciente:
-        return "● ABIERTO", NAR, "sin noticias del sender: está arrancando, o es anterior al v1.0b27"
+        return "● ABIERTO", NAR, (f"en la carpeta {vc} · " if vc else "") + "sin noticias del sender: está arrancando, o es anterior al v1.0b27"
+    va = j.get("ver") or ""                              # la que está abierta de verdad
+    pre = f"{va} · " if va else ""
+    if va and vc and va != vc:                           # sender nuevo copiado, pero sigue abierto el otro
+        pre = f"abierto {va}, en la carpeta {vc}: pulsa INICIAR\n"
     if j.get("ok"):
-        return "● ENVIANDO", VER, f"a {j.get('ip')} · " + ("el panel contesta" if j.get("panel") else "panel sin confirmar")
-    return "● SIN ENVIAR", "#ffd000", j.get("txt") or "arrancando..."
+        return "● ENVIANDO", VER, pre + f"a {j.get('ip')} · " + ("el panel contesta" if j.get("panel") else "panel sin confirmar")
+    return "● SIN ENVIAR", "#ffd000", pre + (j.get("txt") or "arrancando...")
 
 def comprobar():
     t, c, d = situacion()

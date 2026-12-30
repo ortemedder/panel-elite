@@ -122,25 +122,34 @@ def lz_panel_barra(L, v, d, flags, now, online):
     pygame.draw.circle(L, col, (cx, cy), 28)
     pygame.draw.circle(L, BLACK, (cx, cy), 11)
     lz_hit(gr, "old", GEAR.centerx, GEAR.centery)
+    # v2.13b: con CONSUMO, los datos de la Pi van a la izquierda de la rueda (parte 82) y lo demás les hace sitio
+    der = PERF_COL_X - 44 if cfg.get("perf") else gr.x - 30      # hasta dónde llega el combustible
     if power["now"] and int(now * 2) % 2 == 0:
-        draw_bolt(L, gr.x - 44, 30, RED, 2.2)
+        draw_bolt(L, der + 8 if cfg.get("perf") else gr.x - 44, 30, RED, 2.2)
     fuel = ((d or {}).get("Fuel") or {}).get("FuelMain")
     cap = (d or {}).get("fuelcap")
     if online and fuel is not None:
         pct = max(0.0, min(1.0, fuel / cap)) if cap else None
-        bx = pygame.Rect(LW - 400, 14, 260, 26)
+        bx = pygame.Rect(LW - 400, 8, der - (LW - 400), 24)
         pygame.draw.rect(L, DIM, bx, 2, border_radius=4)
         if pct is not None:
             pygame.draw.rect(L, RED if pct < 0.25 else ORANGE, (bx.x + 4, bx.y + 4, int((bx.w - 8) * pct), bx.h - 8))
-        put(L, F["tiny"], f"FUEL {fuel:.1f} t", (bx.x, 48), ORANGE)
+        put(L, F["tiny"], f"FUEL {fuel:.1f} t", (bx.x, 36), ORANGE)              # v2.13b: por encima de las pestañas
     mode = (d or {}).get("mode") if online else None
     if mode and not g:
-        put(L, F["tiny"], f"MODO: {mode}", (LW - 400, 76), RED, 260)
+        put(L, F["tiny"], f"MODO: {mode}", (LW - 400, 76), RED, der - (LW - 400))
     if g:
-        tabs = tab_rects(v)
+        LZ["tab480"] = True                            # v2.13b: el sitio de cada pestaña, con la letra de 480x320 (la que
+        try:                                           # usa el toque); con la grande, algunas pestañas no se abrían
+            tabs = tab_rects(v)
+        finally:
+            LZ["tab480"] = False
         ws = [tw_(F["small"], name) + 36 for _, name, _, _ in tabs]
-        lim = gr.x - 12                                # con el candado hay menos sitio: se estrechan si no caben
+        lim = der if cfg.get("perf") else gr.x - 12                                # con el candado hay menos sitio: se estrechan si no caben
         tot = sum(ws) + 8 * (len(ws) - 1)
+        if tot > lim - x0:                               # v2.13b: antes de cortar los nombres, letra pequeña y menos borde
+            ws = [tw_(F["tiny"], name) + 8 for _, name, _, _ in tabs]
+            tot = sum(ws) + 8 * (len(ws) - 1)
         k = min(1.0, (lim - x0 - 8 * (len(ws) - 1)) / max(1, sum(ws))) if tot > lim - x0 else 1.0
         x = x0
         for (t, name, r_old, act), w0 in zip(tabs, ws):
@@ -150,10 +159,10 @@ def lz_panel_barra(L, v, d, flags, now, online):
             c_ = GREEN if new else ORANGE
             if act:
                 pygame.draw.rect(L, c_, r, border_radius=8)
-                put(L, F["small"], name, r.center, BLACK, r.w - 8, anchor="center")
+                put_fit(L, ("small", "tiny"), name, r.center, BLACK, r.w - 2, anchor="center")
             else:
                 pygame.draw.rect(L, c_ if new else DIM, r, 2, border_radius=8)
-                put(L, F["small"], name, r.center, c_, r.w - 8, anchor="center")
+                put_fit(L, ("small", "tiny"), name, r.center, c_, r.w - 2, anchor="center")
             lz_hit(r.inflate(4, 10), "old", r_old.centerx, r_old.centery)
             x += w_ + 8
     elif alerta:

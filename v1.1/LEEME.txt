@@ -1,5 +1,14 @@
-PANEL ELITE v2.13  ·  version completa (sin parches)
+PANEL ELITE v2.13b  ·  version completa (sin parches)
 ======================================================
+v2.13b:  ARREGLOS (parte 82 y la 65). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         El sender NO cambia (v1.0b28) ni el robot. Solo la ventana del sender (control_sender.pyw).
+         - PESTAÑAS DEL MENU en la HDMI: desde la v2.4b1 no se abrian HOTSPOTS, PORTANAVES, CALCULADORA, MAPA, FLOTA, CAZA,
+           BGS ni AMIGOS (se tocaba la pestaña y no pasaba nada).
+         - CONSUMO (AJUSTES > PANTALLA): los datos de la Pi van a la izquierda de la rueda, sin pisarla. El combustible y las
+           pestañas les hacen sitio.
+         - VENTANA DEL SENDER: enseña siempre la version junto a la IP. Si has copiado un sender nuevo y sigue abierto el
+           viejo, lo dice. En el PC: copia control_sender.pyw (pc_ortem o pc_korzo) a la carpeta del sender y abrela otra vez.
+         - Prueba: desarrollo/herramientas/probar_pestanas_v213b.py
 v2.13:   HOTSPOTS (parte 81). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
          El sender NO cambia (v1.0b28) ni el robot.
          - 10 MINERIA > pestaña HOTSPOTS: eliges un mineral y salen los anillos mas cercanos, con los OVERLAPS y las
