@@ -1,5 +1,5 @@
 HISTORIAL DEL PROYECTO - PANEL ELITE DANGEROUS (Raspberry Pi)
-CMDR ORTEM ED DER y Claude · del 28/10/2026 al 30/12/2026 · versión actual v2.14 · sender v1.0b28 · autosalto v2.0 beta 170
+CMDR ORTEM ED DER y Claude · del 28/10/2026 al 30/12/2026 · versión actual v2.15 · sender v1.0b28 · autosalto v2.0 beta 170
 =========================================================================================
 Léelo antes de empezar. Lo vivo del día a día (qué falta, qué está aprobado) está en el doc del proyecto
 claude/pendiente.md; aquí va lo estable: qué es, equipos, reglas, cómo se trabaja y la lista de versiones.
@@ -337,6 +337,7 @@ claude/pendiente.md; aquí va lo estable: qué es, equipos, reglas, cómo se tra
  2.13     HOTSPOTS en 10 MINERÍA: eliges un mineral y salen los anillos más cercanos, con overlaps y zonas RES (tocar = copiar el sistema); al llegar a un anillo dice sus hotspots sin lanzar sondas (también en MINERÍA y YACIMIENTOS); robot: «¿dónde hay platino cerca?». Datos de EliteMining (CMDR ViperDude), CDSN y tus sondas
  2.13b    Arreglos: pestañas del MENÚ que no se abrían en la HDMI (HOTSPOTS, PORTANAVES, CALCULADORA, MAPA, FLOTA, CAZA, BGS y AMIGOS); los datos de la Pi (CONSUMO) van a la izquierda de la rueda, sin pisarla; la ventana del sender enseña siempre su versión junto a la IP
  2.14     AUTOSALTO: PROCESO con los 9 (6 PERDIDO EN LA N, 7 PORTANAVES, 8 ATERRIZAR, 9 RODEAR PLANETA; el que está en marcha, con su nombre), Portanaves en TIEMPO POR FASE y DESTINO ALCANZADO dice si ha aterrizado; más rápido: la pantalla AUTOSALTO solo se dibuja cuando hace falta y los textos ya dibujados se guardan; con el autosalto beta 170, INICIAR usa las casillas del lanzador
+ 2.15     EMITIR en la pantalla de Alexa (Echo Show): pantalla completa al primer toque, con botón para volver; en ALERTAS, ALEXA: QUE NO SE CIERRE (apagado de fábrica) pone un audio mudo por si el navegador se cierra solo
 
 9. CARPETA subidos/
   Lo que Ortem subió durante el desarrollo: sus controles (ortem.4.2.binds), journals de Operations y de combate

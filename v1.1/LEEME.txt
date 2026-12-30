@@ -1,5 +1,13 @@
-PANEL ELITE v2.14  ·  version completa (sin parches)
+PANEL ELITE v2.15  ·  version completa (sin parches)
 ======================================================
+v2.15:   EMITIR EN LA PANTALLA DE ALEXA (parte 84). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
+         El sender NO cambia (v1.0b28) ni el robot. Solo cambia la pagina web; en el PC, OBS y VLC sale como antes.
+         - PANTALLA COMPLETA en un Echo Show (navegador Silk): el primer toque quita la barra de direcciones. Si se sale, el
+           boton de la esquina de abajo a la derecha la vuelve a poner. En tabletas y moviles sale solo el boton.
+         - POR SI SE CIERRA SOLO (viene APAGADO): ALERTAS > ALEXA: QUE NO SE CIERRE, y recargar la pagina. Desde el primer
+           toque suena un audio mudo sin parar para que Silk no se cierre a los ~10 minutos sin tocar.
+           La idea es de Keep Silk Open, de DaGammla (gitlab.com/DaGammla/keep-silk-open, licencia MIT).
+         - Prueba: desarrollo/herramientas/probar_v215.py
 v2.14:   AUTOSALTO: 9 PROCESOS Y MAS RAPIDO (parte 83 y las 69, 75 y 77). Ortem y KORZO: bash actualizar_v11.sh desde la carpeta del zip.
          El sender NO cambia (v1.0b28) ni el robot. Va con el autosalto v2.0 beta 170.
          - PROCESO con los 9: ademas de los 5 de antes, 6 PERDIDO EN LA N, 7 PORTANAVES, 8 ATERRIZAR y 9 RODEAR PLANETA. Los
